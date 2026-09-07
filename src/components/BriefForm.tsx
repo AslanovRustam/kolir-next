@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { makeT, type Locale } from '../lib/t'
 import { track } from '../lib/gtag'
+import { collectBrief } from '../lib/briefCollect'
 
 // Демо-обробка бриф-форми (без бекенду): валідація + UI-стани, як у статичному forms.js / kolir-briefs.js.
 // Рендерить серверну розмітку брифу (children) усередині клієнтської <form>.
@@ -34,37 +35,15 @@ export default function BriefForm({ className, locale, children, ...rest }: Prop
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = e.currentTarget
-    const data: Record<string, string> = {}
-    const files: File[] = []
-    let ok = true
 
-    Array.prototype.forEach.call(form.elements, (el: Element) => {
-      const f = el as HTMLInputElement | HTMLTextAreaElement
-      if (!f.name) return
-      f.classList.remove('is-invalid')
+    // collectBrief читає не лише значення, а й підписи питань із розмітки —
+    // з них бекенд збирає PDF, який летить у листі замість таблиці name/value.
+    const { doc, data, files, invalid } = collectBrief(form)
 
-      // Файлові поля: беремо самі File-обʼєкти (у .value браузер віддає
-      // фейковий шлях C:\fakepath\…), а в дані пишемо лише імена файлів.
-      if ((f as HTMLInputElement).type === 'file') {
-        const picked = Array.from((f as HTMLInputElement).files ?? [])
-        picked.forEach((file) => files.push(file))
-        data[f.name] = picked.map((file) => file.name).join(', ')
-        if (f.hasAttribute('required') && picked.length === 0) {
-          ok = false
-          f.classList.add('is-invalid')
-        }
-        return
-      }
+    form.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'))
+    invalid.forEach((el) => el.classList.add('is-invalid'))
 
-      const val = typeof f.value === 'string' ? f.value.trim() : ''
-      data[f.name] = val
-      if (f.hasAttribute('required') && !val) {
-        ok = false
-        f.classList.add('is-invalid')
-      }
-    })
-
-    if (!ok) {
+    if (invalid.length) {
       setStatus({ text: MSG.err, cls: 'is-error' })
       return
     }
@@ -84,6 +63,7 @@ export default function BriefForm({ className, locale, children, ...rest }: Prop
       fd.append('kind', 'brief')
       fd.append('briefType', data.brief_type ?? '')
       fd.append('data', JSON.stringify(data))
+      fd.append('doc', JSON.stringify(doc))
       files.forEach((file) => fd.append('files', file, file.name))
 
       const res = await fetch('/forms/submit', { method: 'POST', body: fd })

@@ -24,6 +24,11 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
     '*': ['public/**'],
   },
+  // Шрифт для PDF-брифів читається з диска в рантаймі — трейсер його не бачить
+  // (не імпорт), тож додаємо у бандл функції явно.
+  outputFileTracingIncludes: {
+    '/forms/submit': ['./src/assets/fonts/*.ttf'],
+  },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],
