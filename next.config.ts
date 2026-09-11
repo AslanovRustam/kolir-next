@@ -24,10 +24,11 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
     '*': ['public/**'],
   },
-  // Шрифт для PDF-брифів читається з диска в рантаймі — трейсер його не бачить
-  // (не імпорт), тож додаємо у бандл функції явно.
   outputFileTracingIncludes: {
-    '/forms/submit': ['./src/assets/fonts/*.ttf'],
+    // шрифт для PDF-брифів читається з диска в рантаймі — трейсер його не
+    // бачить (не імпорт); картинки-приклади чекбоксів (572 КБ) потрібні там
+    // само, інакше PDF добиратиме їх по HTTP із самого сайту
+    '/forms/submit': ['./src/assets/fonts/*.ttf', './public/img/checkboxes/**'],
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

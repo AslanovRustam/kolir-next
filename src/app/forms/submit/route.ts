@@ -97,12 +97,17 @@ export async function POST(req: Request) {
     let pdfName = ''
     if (doc) {
       try {
+        // Прев'ю варіантів PDF бере з /public; там, де public не лежить поруч
+        // із функцією (Vercel), він добирає їх по URL сайту — звідси baseUrl.
+        const host = req.headers.get('x-forwarded-host') || req.headers.get('host')
+        const proto = req.headers.get('x-forwarded-proto') || 'https'
         const pdf = await renderBriefPdf(doc, {
           briefLabel: body.briefType || '',
           name: name || undefined,
           email: email || undefined,
           phone: phone || undefined,
           submittedAt: now,
+          baseUrl: host ? `${proto}://${host}` : undefined,
         })
         pdfName = `brief-${(body.briefType || 'kolir').replace(/[^\w-]+/g, '')}-${now
           .toISOString()

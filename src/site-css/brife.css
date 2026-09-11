@@ -500,6 +500,18 @@ button {
 	padding-bottom: 1rem;
 }
 
+/* Назва обраного файла: інпут прихований, тож це єдиний сигнал,
+   що файл справді прикріпився */
+.brief__field-input--file__brifes p.brief__file-chosen {
+    border-bottom: 0;
+    margin-top: .75rem;
+    padding-bottom: 0;
+    color: var(--yellowColor, #fdcc0d);
+    font-size: .95em;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
 .brief__field-input__brifes input {
     background-color: var(--bgInputColor, #562097);
     border: .0625em solid var(--bgInputColor, #562097);

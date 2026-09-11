@@ -13,6 +13,19 @@ export type BriefItem = {
    * такі підписи більші й темніші за звичайні.
    */
   group?: boolean
+  /**
+   * Прев'ю вибраних варіантів — там, де чекбокс має картинку-приклад
+   * (у логобуці це типи й стилі логотипів). У PDF малюються сіткою під
+   * відповіддю. src — шлях у /public, як він стоїть у розмітці.
+   */
+  images?: BriefImage[]
+}
+
+export type BriefImage = {
+  /** Шлях від кореня сайту, напр. /img/checkboxes/logo/1.webp */
+  src: string
+  /** Підпис варіанта («Інтегрований», «Емблема») */
+  caption?: string
 }
 
 export type BriefSection = {

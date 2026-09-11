@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { makeT, type Locale } from '../lib/t'
 import { track } from '../lib/gtag'
 import { collectBrief } from '../lib/briefCollect'
+import { clearPickedFiles, showPickedFile } from '../lib/briefFilePreview'
 
 // Демо-обробка бриф-форми (без бекенду): валідація + UI-стани, як у статичному forms.js / kolir-briefs.js.
 // Рендерить серверну розмітку брифу (children) усередині клієнтської <form>.
@@ -25,6 +26,8 @@ export default function BriefForm({ className, locale, children, ...rest }: Prop
     fail: t('Не вдалося надіслати. Спробуйте ще раз або напишіть на hello@kolir.agency.'),
     tooBig: t('Файли завеликі (максимум 4 МБ). Надішліть їх на hello@kolir.agency.'),
   }
+  // Підпис під полем вибору файла (інпут прихований — інакше не видно, що файл додано)
+  const FILE_LABELS = { attached: t('Файл прикріплено'), kb: t('КБ'), mb: t('МБ') }
   // Ліміт тіла запиту на Vercel ≈ 4.5 МБ — тримаємо запас.
   const MAX_FILES_BYTES = 4 * 1024 * 1024
   const [status, setStatus] = useState<{ text: string; cls: string }>({ text: '', cls: '' })
@@ -78,7 +81,15 @@ export default function BriefForm({ className, locale, children, ...rest }: Prop
     }
   }
 
-  const onReset = () => {
+  // Розмітка брифів серверна, тож підпис із назвою файла домальовуємо в DOM
+  const onChange = (e: React.ChangeEvent<HTMLFormElement>) => {
+    const el = e.target
+    if (el instanceof HTMLInputElement && el.type === 'file') showPickedFile(el, FILE_LABELS)
+  }
+
+  const onReset = (e: React.FormEvent<HTMLFormElement>) => {
+    // reset чистить input.files без події change — прибираємо підписи самі
+    clearPickedFiles(e.currentTarget)
     if (skipReset.current) {
       skipReset.current = false
       return
@@ -87,7 +98,14 @@ export default function BriefForm({ className, locale, children, ...rest }: Prop
   }
 
   return (
-    <form className={className} onSubmit={onSubmit} onReset={onReset} noValidate {...rest}>
+    <form
+      className={className}
+      onSubmit={onSubmit}
+      onReset={onReset}
+      onChange={onChange}
+      noValidate
+      {...rest}
+    >
       {children}
       <p className={`kform-status ${status.cls}`.trim()} role="status" aria-live="polite">
         {status.text}

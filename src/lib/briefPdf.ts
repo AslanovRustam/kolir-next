@@ -3,6 +3,7 @@ import path from 'node:path'
 import fontkit from '@pdf-lib/fontkit'
 import { PDFDocument, rgb } from 'pdf-lib'
 import type { PDFFont, PDFPage } from 'pdf-lib'
+import sharp from 'sharp'
 import type { BriefDoc } from './briefDoc'
 
 // Рендер заповненого брифу у PDF (щоб лист читався, а не був таблицею
@@ -79,6 +80,55 @@ function wrap(value: string, font: PDFFont, size: number, maxWidth: number): str
   return out
 }
 
+// ── Прев'ю вибраних варіантів ────────────────────────────────────────────
+// Картинки приходять від клієнта (шлях із розмітки), тож шлях суворо
+// валідуємо: тільки /img/**, без виходу вгору по дереву й лише растр.
+const THUMB_PX = 220 // растр під ~2x від розміру в документі
+const THUMB = { w: 92, gap: 8, cols: 5, capLead: 9, capSize: 7, capMaxLines: 2 }
+const thumbCache = new Map<string, Uint8Array | null>()
+
+const safeSrc = (src: string) =>
+  /^\/img\/[\w./-]+\.(webp|png|jpe?g|avif)$/i.test(src) && !src.includes('..') ? src : null
+
+/** Читає картинку з public (на Vercel його немає в бандлі → фолбек по URL)
+ *  і переганяє у PNG: pdf-lib вміє лише PNG/JPEG, а в розмітці webp. */
+async function loadThumb(src: string, baseUrl?: string): Promise<Uint8Array | null> {
+  const safe = safeSrc(src)
+  if (!safe) return null
+  const cached = thumbCache.get(safe)
+  if (cached !== undefined) return cached
+
+  let input: Buffer | null = null
+  try {
+    input = await fs.readFile(path.join(process.cwd(), 'public', safe))
+  } catch {
+    if (baseUrl) {
+      try {
+        const res = await fetch(new URL(safe, baseUrl))
+        if (res.ok) input = Buffer.from(await res.arrayBuffer())
+      } catch {
+        /* нижче віддамо null — PDF просто піде без прев'ю */
+      }
+    }
+  }
+
+  let out: Uint8Array | null = null
+  if (input) {
+    try {
+      const png = await sharp(input)
+        .resize(THUMB_PX, THUMB_PX, { fit: 'inside', withoutEnlargement: true })
+        .flatten({ background: '#ffffff' })
+        .png()
+        .toBuffer()
+      out = new Uint8Array(png)
+    } catch (err) {
+      console.error('[briefPdf] thumb failed:', safe, err)
+    }
+  }
+  thumbCache.set(safe, out)
+  return out
+}
+
 export type BriefPdfMeta = {
   /** Людська назва типу брифу для шапки */
   briefLabel: string
@@ -86,6 +136,8 @@ export type BriefPdfMeta = {
   name?: string
   phone?: string
   submittedAt: Date
+  /** Базовий URL сайту — щоб дістати прев'ю, якщо public немає на диску */
+  baseUrl?: string
 }
 
 export async function renderBriefPdf(doc: BriefDoc, meta: BriefPdfMeta): Promise<Buffer> {
@@ -139,7 +191,9 @@ export async function renderBriefPdf(doc: BriefDoc, meta: BriefPdfMeta): Promise
     if (!section.items.length) continue
 
     if (section.title) {
-      need(48)
+      // Заголовок секції не має лишатися сам унизу сторінки — резервуємо
+      // місце під нього й початок першого блоку (з прев'ю він високий)
+      need(48 + (section.items[0]?.images?.length ? THUMB.w + 40 : 40))
       const heading = wrap(section.title, fBold, 13, CONTENT_W)
       for (const t of heading) {
         line(t, { font: fBold, size: 13, color: COLORS.deep })
@@ -159,10 +213,17 @@ export async function renderBriefPdf(doc: BriefDoc, meta: BriefPdfMeta): Promise
 
       const labelLines = wrap(item.label, fBold, labelSize, CONTENT_W)
       const valueLines = wrap(item.value, fRegular, 10.5, CONTENT_W)
-      const blockH = labelLines.length * labelLead + valueLines.length * 14 + 12
+      const headH = labelLines.length * labelLead + valueLines.length * 14
+      const blockH = headH + 12
 
-      // Короткий блок не рвемо між сторінками, довгий — переносимо порядково
-      if (blockH < 140) need(blockH)
+      if (item.images?.length) {
+        // Питання не має відриватися від своїх прев'ю: тримаємо разом
+        // підпис, відповідь і перший ряд картинок
+        need(headH + THUMB.w + THUMB.capMaxLines * THUMB.capLead + 18)
+      } else if (blockH < 140) {
+        // Короткий блок не рвемо між сторінками, довгий — переносимо порядково
+        need(blockH)
+      }
       if (item.group) y -= 6 // повітря перед групою
 
       for (const t of labelLines) {
@@ -175,6 +236,72 @@ export async function renderBriefPdf(doc: BriefDoc, meta: BriefPdfMeta): Promise
         line(t, { font: fRegular, size: 10.5, color: COLORS.ink })
         y -= 14
       }
+
+      // Прев'ю вибраних варіантів (типи/стилі логотипів у логобуці)
+      if (item.images?.length) {
+        const { w: TW, gap: GAP, cols: COLS, capLead: CAP } = THUMB
+
+        const thumbs: { png: Awaited<ReturnType<typeof pdf.embedPng>>; caption: string }[] = []
+        for (const im of item.images) {
+          const bytes = await loadThumb(im.src, meta.baseUrl)
+          if (bytes) thumbs.push({ png: await pdf.embedPng(bytes), caption: im.caption ?? '' })
+        }
+
+        for (let i = 0; i < thumbs.length; i += COLS) {
+          const row = thumbs.slice(i, i + COLS)
+          // Підпис під картинкою — не більше двох рядків, довше обрізаємо
+          const captions = row.map((t) => {
+            const lines = wrap(t.caption, fRegular, THUMB.capSize, TW)
+            if (lines.length <= THUMB.capMaxLines) return lines
+            const kept = lines.slice(0, THUMB.capMaxLines)
+            kept[THUMB.capMaxLines - 1] = `${kept[THUMB.capMaxLines - 1].replace(/[\s-]+$/, '')}…`
+            return kept
+          })
+          const capH = Math.max(0, ...captions.map((c) => c.length)) * CAP
+
+          y -= 6
+          need(TW + capH + 12)
+          const top = y
+
+          row.forEach((t, c) => {
+            const x = M.left + c * (TW + GAP)
+            page.drawRectangle({
+              x,
+              y: top - TW,
+              width: TW,
+              height: TW,
+              color: COLORS.white,
+              borderColor: COLORS.hair,
+              borderWidth: 0.6,
+            })
+            // вписуємо картинку в квадрат, зберігаючи пропорції
+            const k = Math.min((TW - 8) / t.png.width, (TW - 8) / t.png.height)
+            const w = t.png.width * k
+            const h = t.png.height * k
+            page.drawImage(t.png, {
+              x: x + (TW - w) / 2,
+              y: top - TW + (TW - h) / 2,
+              width: w,
+              height: h,
+            })
+
+            let cy = top - TW - CAP
+            for (const cap of captions[c]) {
+              page.drawText(cap, {
+                x,
+                y: cy,
+                size: THUMB.capSize,
+                font: fRegular,
+                color: COLORS.muted,
+              })
+              cy -= CAP
+            }
+          })
+
+          y = top - TW - capH - 6
+        }
+      }
+
       y -= 8
     }
     y -= 10

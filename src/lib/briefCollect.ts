@@ -25,8 +25,14 @@ const text = (el: Element | null | undefined) =>
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
 
 /** Підпис групи (питання). Для чекбоксів у брендбуці питання — у підзаголовку. */
-function questionFor(el: Control, lastSubtitle: string): { label: string; group?: boolean } {
-  const byFor = el.id ? el.form?.querySelector(`label[for="${q(el.id)}"]`) : null
+function questionFor(
+  el: Control,
+  lastSubtitle: string,
+  isOption = false,
+): { label: string; group?: boolean } {
+  // У чекбокса/радіо <label for> описує САМУ опцію («Інтегрований»), а не
+  // питання — у логобуці саме так. Тому для груп цю гілку пропускаємо.
+  const byFor = !isOption && el.id ? el.form?.querySelector(`label[for="${q(el.id)}"]`) : null
   if (byFor) return { label: text(byFor) }
 
   // Блоки полів бувають вкладені: зовнішній .brief__field__brifes тримає
@@ -50,6 +56,13 @@ function optionLabel(el: HTMLInputElement): string {
     '.brief__field-checkbox-name__brifes, .brief__field-radio-name__brifes',
   )
   return text(name) || el.value
+}
+
+/** Картинка-приклад біля опції (логобук: типи й стилі логотипів). */
+function optionImage(el: HTMLInputElement): string {
+  const img = el.closest('label')?.querySelector('.brief__field-pic__brifes img')
+  // getAttribute, а не .src — потрібен шлях від кореня, а не абсолютний URL
+  return img?.getAttribute('src') ?? ''
 }
 
 export type CollectResult = {
@@ -118,7 +131,14 @@ export function collectBrief(form: HTMLFormElement): CollectResult {
       )
       const checked = group.filter((i) => i.checked)
       data[el.name] = checked.map((i) => i.value).join(', ')
-      push({ ...questionFor(el, lastSubtitle), value: checked.map(optionLabel).join(', ') })
+      const images = checked
+        .map((i) => ({ src: optionImage(i), caption: optionLabel(i) }))
+        .filter((i) => i.src)
+      push({
+        ...questionFor(el, lastSubtitle, true),
+        value: checked.map(optionLabel).join(', '),
+        ...(images.length ? { images } : {}),
+      })
       return
     }
 
