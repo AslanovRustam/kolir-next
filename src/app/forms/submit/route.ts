@@ -151,22 +151,28 @@ export async function POST(req: Request) {
     void _hp
     void _t
 
-    await payload.create({
-      collection: 'submissions',
-      overrideAccess: true,
-      data: {
-        kind: body.kind,
-        briefType: body.briefType || undefined,
-        subject,
-        name: name || undefined,
-        email: email || undefined,
-        phone: phone || undefined,
-        data: cleanData,
-        ip: ip || undefined,
-        emailNormalized: emailNormalized || undefined,
-        userAgent: userAgent || undefined,
-      },
-    })
+    // Збій запису (напр. не накотилась міграція) не має коштувати заявки:
+    // лист усе одно піде, а слід лишиться в логах.
+    try {
+      await payload.create({
+        collection: 'submissions',
+        overrideAccess: true,
+        data: {
+          kind: body.kind,
+          briefType: body.briefType || undefined,
+          subject,
+          name: name || undefined,
+          email: email || undefined,
+          phone: phone || undefined,
+          data: cleanData,
+          ip: ip || undefined,
+          emailNormalized: emailNormalized || undefined,
+          userAgent: userAgent || undefined,
+        },
+      })
+    } catch (err) {
+      console.error('[forms/submit] не вдалося зберегти заявку:', err)
+    }
 
     // 2) Бриф → PDF у вкладенні. Якщо рендер упаде, лист усе одно піде —
     //    нижче спрацює запасний варіант із таблицею відповідей.
