@@ -38,5 +38,21 @@ export const Submissions: CollectionConfig = {
       type: 'json',
       admin: { readOnly: true, description: 'Усі поля форми як їх надіслав користувач' },
     },
+    // ── Антиспам ────────────────────────────────────────────────────────
+    // Відсіяні заявки в базу не потрапляють узагалі; ці поля потрібні лише
+    // для лімітів частоти по збережених (тобто живих) заявках.
+    {
+      name: 'ip',
+      type: 'text',
+      index: true,
+      admin: { readOnly: true, description: 'Для ліміту частоти подачі' },
+    },
+    {
+      name: 'emailNormalized',
+      type: 'text',
+      index: true,
+      admin: { readOnly: true, description: 'Пошта без крапок і +суфікса (gmail)' },
+    },
+    { name: 'userAgent', type: 'text', admin: { readOnly: true } },
   ],
 }

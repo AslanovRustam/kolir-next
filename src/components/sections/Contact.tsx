@@ -2,11 +2,13 @@
 
 import { useRef, useState } from 'react'
 import { track } from '../../lib/gtag'
+import HoneypotFields, { isHoneypotFilled } from '../HoneypotFields'
 
 // Валідація + надсилання на /forms/submit (заявка → колекція `submissions` + лист).
 // Тексти статусів — з CMS (пропси); повідомлення про збій мережі не в CMS.
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 const FAIL_MSG = 'Не вдалося надіслати. Спробуйте ще раз або напишіть на hello@kolir.agency.'
+const OFTEN_MSG = 'Забагато спроб поспіль. Зачекайте хвилину й надішліть ще раз.'
 
 export type ContactContent = {
   title: string
@@ -39,6 +41,14 @@ export default function Contact({ content: c }: { content: ContactContent }) {
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = e.currentTarget
+
+    // Пастку заповнює лише бот — обриваємо до запиту, база лишається чистою
+    if (isHoneypotFilled(form)) {
+      setStatus({ text: c.statusOk, cls: 'is-ok' })
+      form.reset()
+      return
+    }
+
     const data: Record<string, string> = {}
     let ok = true
 
@@ -69,6 +79,11 @@ export default function Contact({ content: c }: { content: ContactContent }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ kind: 'contact', data }),
       })
+      // 429 — ліміт частоти антиспаму, не помилка мережі
+      if (res.status === 429) {
+        setStatus({ text: OFTEN_MSG, cls: 'is-error' })
+        return
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       track('contact_submit')
       setStatus({ text: c.statusOk, cls: 'is-ok' })
@@ -142,6 +157,7 @@ export default function Contact({ content: c }: { content: ContactContent }) {
                       </div>
                     </div>
                   </div>
+                  <HoneypotFields />
                   <button type="submit" className="kform-btn" data-magnetic="0.2">
                     {c.submitLabel}
                   </button>

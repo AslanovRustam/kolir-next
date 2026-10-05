@@ -205,6 +205,15 @@ export interface Submission {
     | number
     | boolean
     | null;
+  /**
+   * Для ліміту частоти подачі
+   */
+  ip?: string | null;
+  /**
+   * Пошта без крапок і +суфікса (gmail)
+   */
+  emailNormalized?: string | null;
+  userAgent?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -338,6 +347,9 @@ export interface SubmissionsSelect<T extends boolean = true> {
   email?: T;
   phone?: T;
   data?: T;
+  ip?: T;
+  emailNormalized?: T;
+  userAgent?: T;
   updatedAt?: T;
   createdAt?: T;
 }

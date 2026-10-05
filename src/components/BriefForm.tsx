@@ -5,6 +5,7 @@ import { makeT, type Locale } from '../lib/t'
 import { track } from '../lib/gtag'
 import { collectBrief } from '../lib/briefCollect'
 import { clearPickedFiles, showPickedFile } from '../lib/briefFilePreview'
+import HoneypotFields, { isHoneypotFilled } from './HoneypotFields'
 
 // Демо-обробка бриф-форми (без бекенду): валідація + UI-стани, як у статичному forms.js / kolir-briefs.js.
 // Рендерить серверну розмітку брифу (children) усередині клієнтської <form>.
@@ -25,6 +26,7 @@ export default function BriefForm({ className, locale, children, ...rest }: Prop
     bad: t('Перевірте правильність email.'),
     fail: t('Не вдалося надіслати. Спробуйте ще раз або напишіть на hello@kolir.agency.'),
     tooBig: t('Файли завеликі (максимум 4 МБ). Надішліть їх на hello@kolir.agency.'),
+    tooOften: t('Забагато спроб поспіль. Зачекайте хвилину й надішліть ще раз.'),
   }
   // Підпис під полем вибору файла (інпут прихований — інакше не видно, що файл додано)
   const FILE_LABELS = { attached: t('Файл прикріплено'), kb: t('КБ'), mb: t('МБ') }
@@ -38,6 +40,15 @@ export default function BriefForm({ className, locale, children, ...rest }: Prop
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = e.currentTarget
+
+    // Пастку заповнює лише бот — обриваємо тут, не займаючи ні мережу, ні базу.
+    // Показуємо звичайний «успіх», щоб бот не шукав обхід.
+    if (isHoneypotFilled(form)) {
+      skipReset.current = true
+      form.reset()
+      setStatus({ text: MSG.ok, cls: 'is-ok' })
+      return
+    }
 
     // collectBrief читає не лише значення, а й підписи питань із розмітки —
     // з них бекенд збирає PDF, який летить у листі замість таблиці name/value.
@@ -70,6 +81,11 @@ export default function BriefForm({ className, locale, children, ...rest }: Prop
       files.forEach((file) => fd.append('files', file, file.name))
 
       const res = await fetch('/forms/submit', { method: 'POST', body: fd })
+      // 429 — спрацював ліміт частоти (антиспам), це не помилка надсилання
+      if (res.status === 429) {
+        setStatus({ text: MSG.tooOften, cls: 'is-error' })
+        return
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       track('brief_submit', { brief_type: data.brief_type })
       skipReset.current = true
@@ -107,6 +123,7 @@ export default function BriefForm({ className, locale, children, ...rest }: Prop
       {...rest}
     >
       {children}
+      <HoneypotFields />
       <p className={`kform-status ${status.cls}`.trim()} role="status" aria-live="polite">
         {status.text}
       </p>

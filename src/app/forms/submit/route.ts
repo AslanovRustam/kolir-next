@@ -1,8 +1,16 @@
 import { NextResponse } from 'next/server'
-import { getPayload } from 'payload'
+import { getPayload, type Payload } from 'payload'
 import config from '../../../payload.config'
 import { isBriefDoc, type BriefDoc } from '../../../lib/briefDoc'
 import { renderBriefPdf } from '../../../lib/briefPdf'
+import {
+  checkRequest,
+  clientIp,
+  normalizeEmail,
+  EMAIL_DAILY_LIMIT,
+  IP_WINDOW_MS,
+  type SpamVerdict,
+} from '../../../lib/antiSpam'
 
 // Приймає всі форми сайту (бриф / контакт / волонтер):
 // 1) зберігає заявку в колекції `submissions` (видно в адмінці),
@@ -26,6 +34,50 @@ const subjectOf = (kind: Kind, briefType: string | undefined, name: string) => {
 }
 
 type Attachment = { filename: string; content: Buffer; contentType?: string }
+
+/**
+ * Ліміт частоти — рахуємо вже збережені заявки (разом із відсіяними), тож
+ * бот, якого фільтрують, сам же тримає своє вікно зайнятим.
+ */
+async function checkRate(
+  payload: Payload,
+  ip: string,
+  emailNormalized: string,
+): Promise<SpamVerdict> {
+  const now = Date.now()
+
+  if (ip) {
+    const { totalDocs } = await payload.count({
+      collection: 'submissions',
+      overrideAccess: true,
+      where: {
+        and: [
+          { ip: { equals: ip } },
+          { createdAt: { greater_than: new Date(now - IP_WINDOW_MS).toISOString() } },
+        ],
+      },
+    })
+    if (totalDocs > 0) return { spam: true, reason: 'rate-ip', rateLimited: true }
+  }
+
+  if (emailNormalized) {
+    const { totalDocs } = await payload.count({
+      collection: 'submissions',
+      overrideAccess: true,
+      where: {
+        and: [
+          { emailNormalized: { equals: emailNormalized } },
+          { createdAt: { greater_than: new Date(now - 24 * 60 * 60 * 1000).toISOString() } },
+        ],
+      },
+    })
+    if (totalDocs >= EMAIL_DAILY_LIMIT) {
+      return { spam: true, reason: 'rate-email', rateLimited: true }
+    }
+  }
+
+  return { spam: false }
+}
 
 export async function POST(req: Request) {
   try {
@@ -60,11 +112,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: false, error: 'bad request' }, { status: 400 })
     }
 
-    // Honeypot: боти заповнюють приховане поле — тихо «підтверджуємо» й виходимо.
-    if (body.data._hp) return NextResponse.json({ ok: true })
-
     const data = body.data
     const now = new Date()
+    const host = req.headers.get('x-forwarded-host') || req.headers.get('host')
+    const ip = clientIp(req.headers)
+    const userAgent = req.headers.get('user-agent') || ''
     const name = data.name || data.fullname || ''
     const email = data.email || (data.contact?.includes('@') ? data.contact : '') || ''
     const phone = data.phone || data.tel || ''
@@ -76,8 +128,29 @@ export async function POST(req: Request) {
       : subjectOf(body.kind, body.briefType, name)
 
     const payload = await getPayload({ config })
+    const emailNormalized = email ? normalizeEmail(email) : ''
 
-    // 1) Зберігаємо заявку (навіть якщо лист не піде — лід не втрачено)
+    // 1) Антиспам: спершу дешеві перевірки (пастки й Origin), далі частота.
+    //    Відсіяне НЕ пишемо в базу — слід лишається тільки в логах.
+    let verdict: SpamVerdict = checkRequest(req.headers, data, host)
+    if (!verdict.spam) verdict = await checkRate(payload, ip, emailNormalized)
+
+    if (verdict.spam) {
+      console.warn('[forms/submit] відсіяно:', verdict.reason, { ip, email })
+      // Ботові віддаємо звичайне «ок», щоб він не підбирав обхід; людині,
+      // що натиснула двічі, — зрозумілий статус 429.
+      return verdict.rateLimited
+        ? NextResponse.json({ ok: false, error: 'rate' }, { status: 429 })
+        : NextResponse.json({ ok: true })
+    }
+
+    // 2) Зберігаємо заявку (навіть якщо лист не піде — лід не втрачено).
+    //    ip і нормалізована пошта потрібні для лімітів частоти.
+    //    Службові поля антиспаму в заявці зберігати нема сенсу.
+    const { _hp, _t, ...cleanData } = data
+    void _hp
+    void _t
+
     await payload.create({
       collection: 'submissions',
       overrideAccess: true,
@@ -88,7 +161,10 @@ export async function POST(req: Request) {
         name: name || undefined,
         email: email || undefined,
         phone: phone || undefined,
-        data,
+        data: cleanData,
+        ip: ip || undefined,
+        emailNormalized: emailNormalized || undefined,
+        userAgent: userAgent || undefined,
       },
     })
 
@@ -123,7 +199,10 @@ export async function POST(req: Request) {
     }
 
     // 3) Лист-сповіщення
-    const rows = Object.entries(data).filter(([k, v]) => k !== '_hp' && String(v).trim() !== '')
+    // _hp і _t — службові поля антиспаму, у листі їм робити нічого
+    const rows = Object.entries(data).filter(
+      ([k, v]) => k !== '_hp' && k !== '_t' && String(v).trim() !== '',
+    )
     const fileList = attachments.map((a) => a.filename)
     const contacts = [
       ['Ім’я', name],
