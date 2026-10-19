@@ -37,7 +37,7 @@
     body {
       margin: 0;
       overflow-x: hidden;
-      font-family: "Stolzl", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: "stolzl", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       font-weight: 400;
       color: var(--text);
       background: var(--page);
@@ -45,10 +45,7 @@
     button, input, textarea, select { font-family: inherit; }
     img{max-width:100%;height:auto}
 
-    @font-face{font-family:"Stolzl";src:url("/fonts/Stolzl-Book.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-    @font-face{font-family:"Stolzl";src:url("/fonts/Stolzl-Regular.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
-    @font-face{font-family:"Stolzl";src:url("/fonts/Stolzl-Medium.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
-    @font-face{font-family:"Stolzl";src:url("/fonts/Stolzl-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+    /* "stolzl" підключається з Adobe Fonts (use.typekit.net/acq3mav.css) у src/app/(frontend)/layout.tsx */
 
     :root{
      
@@ -176,7 +173,7 @@
     .cta-top{
       display:inline-flex;align-items:center;justify-content:center;height:3rem;
       padding:0 1.8rem;border-radius:999rem;background:transparent;color:var(--text);
-      text-decoration:none;font-size:1.35rem;font-weight:500;
+      text-decoration:none;font-size:1.35rem;font-weight:400;
       box-shadow: inset 0 0 0 1px var(--yellow);
       white-space: nowrap;
       transition: box-shadow 0.3s ease;
@@ -325,7 +322,7 @@
         text-decoration:none;
         font-family:"Unbounded", sans-serif;
         font-size:2.6rem;
-        font-weight:600;
+        font-weight:500;
         border-bottom:.1rem solid rgba(255,255,255,.16);
       }
       .m-menu a:first-child{ border-top:.1rem solid rgba(255,255,255,.16); }
@@ -390,7 +387,7 @@
       border: .15rem solid var(--yellow);
       color:var(--text);
       font-size:1.5rem;
-      font-weight:600;
+      font-weight:500;
       position:relative;
       z-index:8;
     }
@@ -428,7 +425,7 @@
       border: 0;
       cursor: pointer;
       font-size: 2rem;
-      font-weight: 600;
+      font-weight: 500;
       line-height: 2rem;
       background: var(--yellow);
       color: var(--inner);
@@ -636,7 +633,7 @@
       .hero-scribble,
       .hero-scribble-y{ display:none !important; }   /* бренд-завиток — тільки десктоп */
 
-      .pill{ height:2.5rem; padding:.8rem 1.5rem; font-size:1rem; font-weight:500; }
+      .pill{ height:2.5rem; padding:.8rem 1.5rem; font-size:1rem; font-weight:400; }
       .hero-title{ margin:1.4rem 0 0; font-size:3.5rem; line-height:1.1; letter-spacing:0; }
       .hero-title .t-brand{ display:inline; margin-top:0; padding-left:0; }
       .hero-title .t-line{ display:block; width:24rem; }
@@ -916,7 +913,7 @@
   margin:0;
   font-size:4.5rem;
   line-height:1;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:-0.02em;
   color: var(--c-222222);
   text-align:center;
@@ -932,7 +929,7 @@
   gap:1.1rem;
   color: var(--c-222222);
   font-size:1.8rem;
-  font-weight:500;
+  font-weight:400;
 }
 .services-label .lines{ display:flex; align-items:center; gap:.9rem; }
 .services-label .l1,.services-label .l2{ display:block; height:.25rem; border-radius:99rem; }
@@ -987,7 +984,7 @@
 .svc-title{
   margin:0;
   font-size:1.9rem;
-  font-weight:500;
+  font-weight:400;
   line-height:1.1;
   color: var(--c-222222);
 
@@ -1198,7 +1195,7 @@
 
   /* заголовок секції — як інші заголовки сторінки (Портфоліо/Маєте ідею): Unbounded 600 */
   .services-head{ min-height: 0; }   /* прибираємо десктопний резерв 6.8rem → заголовок впритул до карток */
-  .services-title{ font-family:"Unbounded", sans-serif; font-weight:600; font-size:3rem; line-height:1.05; letter-spacing:0; color: var(--c-white); }
+  .services-title{ font-family:"Unbounded", sans-serif; font-weight:500; font-size:3rem; line-height:1.05; letter-spacing:0; color: var(--c-white); }
   .services-label{ display:none; }
 
   /* На мобілці ховер недоступний → робимо горизонтальний свайп-слайдер
@@ -1341,7 +1338,7 @@
       margin:0;
       font-size: 4.5rem;
       line-height: 1.02;
-      font-weight: 500;
+      font-weight: 400;
       letter-spacing: -0.02em;
       color: var(--yellow);
     }
@@ -1503,7 +1500,7 @@
       border-radius: 999rem;
       background: var(--c-white-65);
       color: var(--c-222222);
-      font-weight:500;
+      font-weight:400;
       font-size: 2.2rem;
       letter-spacing: .02em;
       position: relative;
@@ -1518,7 +1515,7 @@
       margin: 1.7rem 0 0;
       font-size: 3.0rem;
       line-height: 1.06;
-      font-weight:600;
+      font-weight:500;
       color: var(--c-white);
       position: relative;
       z-index: 2;
@@ -1892,7 +1889,7 @@
 .briefs-ktext{
   color: var(--c-white);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .briefs-title{
@@ -1985,7 +1982,7 @@
 .briefs-tab.is-active{
   background: var(--c-white);
   color: var(--c-5e00cf);
-  font-weight: 500;
+  font-weight: 400;
   transform: translateY(.2rem);
 }
 .briefs-panel{
@@ -2546,7 +2543,7 @@ border-radius: 999rem;
   line-height: .95;
   letter-spacing: -0.02em;
   color:var(--c-white);
-  font-weight: 500;
+  font-weight: 400;
 }
 .t-title span{ color: var(--ts-yellow); }
 
@@ -2739,7 +2736,7 @@ border-radius: 999rem;
   background-size: contain;
 
   color: var(--c-161616);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 1.2rem;
 
 
@@ -2818,7 +2815,7 @@ border-radius: 999rem;
     gap: 0;
     color: var(--c-white);
     font-family: "Unbounded", sans-serif;
-    font-weight: 600;
+    font-weight: 500;
     font-size: 2.8rem;
     line-height: 1.1;
     margin: 0 0 2rem;
@@ -2996,7 +2993,7 @@ display: inline-flex;
     margin-bottom: 1.6rem;
     color: var(--c-161616);
 
-    font-weight: 500;
+    font-weight: 400;
 }
 .aboutk-title{
       margin: 1.6rem 0 1.8rem;
@@ -3398,7 +3395,7 @@ display: inline-flex;
   .contactk .briefs-kicker2{ display: flex; justify-content: center; align-items: center; margin: 0; }
   .contactk .briefs-kicker2 .briefs-kline{ display: none; }
   .contactk .briefs-kicker2 .briefs-ktext{
-    font-family: "Unbounded", sans-serif; font-weight: 600;
+    font-family: "Unbounded", sans-serif; font-weight: 500;
     font-size: 3rem; line-height: 1.1; color: var(--c-white);
   }
 
@@ -3420,7 +3417,7 @@ display: inline-flex;
   /* текст у картках контактів («Зв'яжіться…», адреса) — більший і читабельніший
      (базово успадковував ~1rem) */
   .contactk .ck-body{
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.7rem; line-height: 2.6rem; color: var(--c-white);
   }
   /* контент картки (іконка+назва та текст) — по центру висоти картки */
@@ -3627,7 +3624,7 @@ opacity: 0.6;
   background: #5A00FF;
   color: #fff;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
   margin-top: 2.6rem;
   font-size: 1.8rem;
   transition: opacity 0.3s ease;

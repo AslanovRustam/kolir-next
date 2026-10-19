@@ -84,7 +84,7 @@
   color:#fff;
   font-size:1.45rem;
   line-height:1;
-  font-weight:500;
+  font-weight:400;
   white-space:nowrap;
 }
 .support-page .hero-title.support-title{
@@ -122,7 +122,7 @@ display: inline-flex;
     color: var(--support-purple-2);
     font-size: 1.85rem;
     line-height: 1;
-    font-weight: 600;
+    font-weight: 500;
 }
 .support-page .hero-right.support-hero-right{position:absolute;inset:0;z-index:6;display:block;pointer-events:none;}
 .support-page .girl.support-statue{
@@ -160,7 +160,7 @@ position: absolute;
   color:var(--support-yellow);
   font-size:6rem;
   line-height:1;
-  font-weight:500;
+  font-weight:400;
 }
 .support-logo-rail{
   position:relative;
@@ -217,13 +217,13 @@ position: absolute;
   color:#fff;
   font-size:2.2rem;
   line-height:1.2;
-  font-weight:500;
+  font-weight:400;
   transition:opacity .25s ease;
 }
 .support-trusted-caption.is-changing{opacity:.25;}
 
 .support-projects{position:relative;z-index:3;padding:2.5rem 0 0rem;background:var(--support-dark);}
-.support-section-title{margin:0 0 5rem;color:#fff;font-size:5.2rem;line-height:1.08;font-weight:500;text-align:center;}
+.support-section-title{margin:0 0 5rem;color:#fff;font-size:5.2rem;line-height:1.08;font-weight:400;text-align:center;}
 .support-section-title span{color:var(--support-yellow);}
 .support-project-list{display:flex;flex-direction:column;gap:2.4rem;width:100%;}
 .support-project-card{position:relative;min-height:57rem;padding:5.6rem 6.4rem;border-radius:3rem;overflow:hidden;isolation:isolate;}
@@ -235,7 +235,7 @@ position: absolute;
 .support-project-card--cyber::before{right:35rem;top:-12rem;width:19rem;height:85rem;border-radius:20rem;background:var(--support-purple-2);transform:rotate(-3deg);}
 .support-project-card--itt::before{right:45rem;bottom:-16rem;width:50rem;height:50rem;border:6rem solid rgba(255,255,255,.045);border-radius:50%;}
 .support-project-copy{position:relative;z-index:5;width:59rem;max-width:44%;}
-.support-project-copy h3{margin:0;color:inherit;font-size:4.3rem;line-height:1.08;font-weight:500;letter-spacing:-.02em;}
+.support-project-copy h3{margin:0;color:inherit;font-size:4.3rem;line-height:1.08;font-weight:400;letter-spacing:-.02em;}
 .support-project-copy p{width:46rem;max-width:100%;margin:2.6rem 0 0;color:inherit;font-size:1.3rem;line-height:1.6;font-weight:300;}
 .support-project-site{position:absolute;right:5.6rem;top:5.6rem;z-index:8;display:flex;flex-direction:column;align-items:flex-end;gap:2rem;color:inherit;font-size:1.5rem;line-height:1;}
 .support-project-site span{display:block;width:7rem;height:.3rem;border-radius:99rem;background:linear-gradient(90deg,var(--support-purple-3) 0 31%,var(--support-yellow-soft) 31% 100%);}
@@ -471,7 +471,7 @@ position: absolute;
   color: var(--support-yellow, #fdcc0d);
   font-size: clamp(4.8rem, 4.25vw, 7.4rem);
   line-height: 1.05;
-  font-weight: 500;
+  font-weight: 400;
   text-align: center;
   letter-spacing: -.02em;
 }
@@ -544,7 +544,7 @@ position: absolute;
   color: #fff;
   font-size: 2.2rem;
   line-height: 1.2;
-  font-weight: 500;
+  font-weight: 400;
   text-align: center;
   transition: opacity .22s ease;
 }
@@ -4049,7 +4049,7 @@ body:has(.kolir-page.support-page){
 .support-page .support-portfolio-swiper .support-portfolio-card-title {
   margin: 1.7rem 0 0 !important;
   color: var(--c-white, #fff) !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   letter-spacing: -0.02em !important;
   position: relative !important;
   z-index: 2 !important;
@@ -4148,7 +4148,7 @@ body:has(.kolir-page.support-page){
 .kolir-page.support-page .portfolio .support-portfolio-title,
 .support-page .portfolio .support-portfolio-title{
   color:var(--support-yellow,#fdcc0d)!important;
-  font-weight:500!important;
+  font-weight:400!important;
   letter-spacing:-.02em!important;
 }
 

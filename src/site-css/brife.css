@@ -139,8 +139,8 @@ textarea {
 /*  */
 
 .wrapper__brifes{
-  font-family: Stolzl, Arial, sans-serif;
-  font-weight: 200;
+  font-family: "stolzl", Arial, sans-serif;
+  font-weight: 300;
   line-height: 1;
 }
 
@@ -285,7 +285,7 @@ html {
 }
 
 body {
-    font-family: Stolzl, Arial, sans-serif;
+    font-family: "stolzl", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-color: var(--bgColor, #3e0088)
@@ -324,22 +324,6 @@ button {
     .container__brifes {
 /*         max-width: 23.75em */
     }
-}
-
-@font-face {
-    font-display: swap;
-    font-family: Stolzl;
-    font-style: normal;
-    font-weight: 200;
-    src: url(/fonts/Stolzl-Book.woff2) format("woff2"), url(/fonts/Stolzl-Book.woff) format("woff")
-}
-
-@font-face {
-    font-display: swap;
-    font-family: Stolzl;
-    font-style: normal;
-    font-weight: 400;
-    src: url(/fonts/Stolzl-Regular.woff2) format("woff2"), url(/fonts/Stolzl-Regular.woff) format("woff")
 }
 
 .main__brifes {
@@ -395,7 +379,7 @@ button {
 .brief__heading__brifes {
     color: var(--whiteColor, #fafafa);
     font-size: 3em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.125em
 }
 
@@ -410,7 +394,7 @@ button {
     border-left: .125em solid var(--yellowColor, #fdcc0d);
     color: var(--whiteColor, #fafafa);
     font-size: 1em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.5em;
     margin-top: 3em;
     padding-left: 1.25em
@@ -429,7 +413,7 @@ button {
 
 .brief__subtitle__brifes {
     font-size: .875em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.4285714286em;
     margin-top: 1.4285714286em
 }
@@ -437,7 +421,7 @@ button {
 .brief__note__brifes {
     color: var(--whiteSoftColor, #fafafa);
     font-size: .75em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.5em;
     margin-top: 1.6666666667em
 }
@@ -468,7 +452,7 @@ button {
 .brief__field-name__brifes {
     color: var(--whiteColor, #fafafa);
     font-size: 1.2em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.5em
 }
 
@@ -518,7 +502,7 @@ button {
     border-radius: 3.125em;
     color: var(--whiteColor, #fafafa);
     font-size: 1em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.5em;
     padding: 1.125em;
     width: 100%;
@@ -535,35 +519,35 @@ button {
 .brief__field-input__brifes input::-webkit-input-placeholder {
     color: var(--placeholderColor, hsla(0, 0%, 100%, .5));
     font-size: 1em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.5em
 }
 
 .brief__field-input__brifes input::-moz-placeholder {
     color: var(--placeholderColor, hsla(0, 0%, 100%, .5));
     font-size: 1em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.5em
 }
 
 .brief__field-input__brifes input:-ms-input-placeholder {
     color: var(--placeholderColor, hsla(0, 0%, 100%, .5));
     font-size: 1em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.5em
 }
 
 .brief__field-input__brifes input::-ms-input-placeholder {
     color: var(--placeholderColor, hsla(0, 0%, 100%, .5));
     font-size: 1em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.5em
 }
 
 .brief__field-input__brifes input::placeholder {
     color: var(--placeholderColor, hsla(0, 0%, 100%, .5));
     font-size: 1em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.5em
 }
 
@@ -578,7 +562,7 @@ button {
 	color:#FFF;
     cursor: pointer;
     font-size: 1em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.5em;
     padding: 1.125em;
     width: 100%
@@ -587,7 +571,7 @@ button {
 .brief__field-input__brifes select option {
     color: var(--whiteColor, #fafafa);
     font-size: 1em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.5em
 }
 
@@ -624,7 +608,7 @@ button {
 .brief__field-radio-name__brifes {
     color: var(--whiteColor, #fafafa);
     font-size: .8em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.7142857143em;
     margin-top: .5714285714em;
     padding-left: 3em;
@@ -661,7 +645,7 @@ button {
 .brief__field-checkbox-name__brifes {
     color: var(--whiteColor, #fafafa);
     font-size: .8em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.7142857143em;
     margin-top: .5714285714em;
     padding-left: 3em;
@@ -722,7 +706,7 @@ button {
 .brief__file-info__brifes {
     color: var(--yellowColor, #fdcc0d);
     font-size: 1em;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.5em;
     margin-top: 1em
 }
@@ -804,7 +788,7 @@ button {
     .brief__subtitle__brifes {
         color: var(--whiteColor, #fafafa);
         font-size: 1.4em;
-        font-weight: 200;
+        font-weight: 300;
         line-height: 1.4285714286em;
         margin-top: 1.4285714286em
     }
@@ -812,7 +796,7 @@ button {
     .brief__note__brifes {
         color: var(--whiteSoftColor, #fafafa);
         font-size: 1.4em;
-        font-weight: 200;
+        font-weight: 300;
         line-height: 1.5em;
         margin-top: 1.6666666667em
     }
@@ -838,37 +822,37 @@ button {
     }
 
     .brief__field-input__brifes input {
-        font-weight: 200;
+        font-weight: 300;
         padding: 1.0714285714em 1.2857142857em
     }
 
     .brief__field-input__brifes input::-webkit-input-placeholder {
         font-size: .875em;
-        font-weight: 200;
+        font-weight: 300;
         line-height: 1.4285714286em
     }
 
     .brief__field-input__brifes input::-moz-placeholder {
         font-size: .875em;
-        font-weight: 200;
+        font-weight: 300;
         line-height: 1.4285714286em
     }
 
     .brief__field-input__brifes input:-ms-input-placeholder {
         font-size: .875em;
-        font-weight: 200;
+        font-weight: 300;
         line-height: 1.4285714286em
     }
 
     .brief__field-input__brifes input::-ms-input-placeholder {
         font-size: .875em;
-        font-weight: 200;
+        font-weight: 300;
         line-height: 1.4285714286em
     }
 
     .brief__field-input__brifes input::placeholder {
         font-size: .875em;
-        font-weight: 200;
+        font-weight: 300;
         line-height: 1.4285714286em
     }
 

@@ -102,7 +102,7 @@
     border-radius: 1rem 2.4rem 2.4rem 2.4rem;
     border-top-left-radius: 1rem !important;
     color: var(--c-white);
-    font-family: "Stolzl", sans-serif;
+    font-family: "stolzl", sans-serif;
     font-weight: 400;               /* Book */
     font-size: 1.35rem;
     line-height: 1.4rem;            /* пілюля 37px@1920 заввишки, як у макеті */
@@ -124,7 +124,7 @@
   .hero .hero-desc{
     margin: 2.4rem 0 0;
     max-width: 37.5rem;
-    font-family: "Stolzl", sans-serif;
+    font-family: "stolzl", sans-serif;
     font-weight: 400;
     font-size: 1.35rem;
     line-height: 2.25rem;
@@ -148,8 +148,8 @@
     border-radius: 3rem;
     background: var(--yellow);
     color: var(--c-5e00cf);
-    font-family: "Stolzl", sans-serif;
-    font-weight: 500;               /* Medium */
+    font-family: "stolzl", sans-serif;
+    font-weight: 400;               /* Medium */
     font-size: 1.35rem;
     line-height: 1.65rem;
     box-shadow: 0 0 1.9rem rgba(255,255,255,.25);
@@ -302,7 +302,7 @@
   }
   .contactk-sub{
     margin: 0;
-    font-family: "Stolzl", sans-serif;
+    font-family: "stolzl", sans-serif;
     font-weight: 400;
     font-size: 1.35rem;
     line-height: 2.25rem;
@@ -319,7 +319,7 @@
     display: flex; flex-direction: column; align-items: flex-end; gap: 1.9rem;
   }
   .contactk-head-right > span{
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.5rem; color: var(--c-white);
   }
   .contactk-underlines{ display: flex; gap: .4rem; }
@@ -387,7 +387,7 @@
   .contactk-grid .kform-row{ display: flex; flex-direction: column; gap: .9rem; align-items: stretch; }
   .contactk-grid .kform-label{
     padding-left: 1.35rem;
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.2rem; line-height: 1; color: var(--c-161616);
   }
   .contactk-grid .kform-field{
@@ -404,7 +404,7 @@
   .contactk-grid .kform-field textarea{
     width: 100%; border: 0; background: transparent; outline: none;
     margin: 0; padding: 0;        /* прибираємо базовий padding-left ~65px (плейсхолдер тікав праворуч) */
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.2rem; line-height: 1.8rem; color: var(--c-161616);
     resize: none;
   }
@@ -418,7 +418,7 @@
     border: 0; cursor: pointer;
     border-radius: 3rem;
     padding: .8rem 2.4rem;       /* h ≈ 3.3rem (44px@1920) */
-    font-family: "Stolzl", sans-serif; font-weight: 500;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.35rem; line-height: 1.65rem;
   }
 
@@ -450,12 +450,12 @@
   }
   .contactk-grid .ck-card .ck-ico{ height: 3.6rem; width: auto; }
   .contactk-grid .ck-card .ck-ttl{
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.5rem; color: var(--yellow);
   }
   .contactk-grid .ck-card .ck-body{
     flex: 1 1 auto;
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.35rem; line-height: 2.25rem; color: var(--c-white);
     max-width: none;
   }
@@ -567,7 +567,7 @@
   .hcase-p{
     margin: 2.2rem 0 0;
     max-width: 46rem;
-    font-family: "Stolzl", sans-serif;
+    font-family: "stolzl", sans-serif;
     font-weight: 400;
     font-size: 1.35rem;
     line-height: 1.65;
@@ -578,7 +578,7 @@
     position: absolute; right: 5.6rem; top: 5rem; z-index: 8;
     display: flex; flex-direction: column; align-items: flex-end; gap: 1.4rem;
   }
-  .hcase-site-url{ font-family: "Stolzl", sans-serif; font-size: 1.35rem; color: inherit; }
+  .hcase-site-url{ font-family: "stolzl", sans-serif; font-size: 1.35rem; color: inherit; }
   .hcase-site-line{
     display: block; width: 7rem; height: .3rem; border-radius: 99rem;
     background: linear-gradient(90deg, var(--c-6D00F1) 0 44%, var(--c-yellow) 44% 100%);
@@ -588,7 +588,7 @@
     position: absolute; left: 5.6rem; bottom: 5rem; z-index: 8;
     display: inline-flex; align-items: center; justify-content: center;
     padding: .8rem 1.8rem; border-radius: 3rem;
-    font-family: "Stolzl", sans-serif; font-weight: 500;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.35rem; line-height: 1.65rem;
     text-decoration: none;
   }
@@ -607,7 +607,7 @@
     display: inline-flex; align-items: center; justify-content: center;
     padding: 1rem 2.4rem; border-radius: 3rem;
     background: var(--c-yellow); color: var(--c-5e00cf);
-    font-family: "Stolzl", sans-serif; font-weight: 500;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.35rem; line-height: 1.65rem;
     text-decoration: none;
   }
@@ -651,7 +651,7 @@
   }
   .hcase-p{
     margin: 1.2rem 0 0; max-width: none;
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.45rem; line-height: 1.5; color: inherit;
   }
   .hcase-site{ display: none; }
@@ -671,7 +671,7 @@
     position: static; margin-top: 2.4rem;
     display: flex; width: 100%; align-items: center; justify-content: center;  /* на всю ширину контенту */
     padding: 1.3rem 2.4rem; border-radius: 3rem;
-    font-family: "Stolzl", sans-serif; font-weight: 500; font-size: 1.6rem;
+    font-family: "stolzl", sans-serif; font-weight: 400; font-size: 1.6rem;
     text-decoration: none;
   }
   .hcase-card .hcase-btn--purple{ background: var(--c-6D00F1); color: var(--c-white); }
@@ -682,7 +682,7 @@
     display: flex; width: 100%; align-items: center; justify-content: center;
     padding: 1.3rem 2.6rem; border-radius: 3rem;
     background: var(--c-yellow); color: var(--c-5e00cf);
-    font-family: "Stolzl", sans-serif; font-weight: 500; font-size: 1.6rem;
+    font-family: "stolzl", sans-serif; font-weight: 400; font-size: 1.6rem;
     text-decoration: none;
   }
 }
@@ -731,11 +731,11 @@
   .briefs2-vline{ flex: 0 0 auto; width: .2rem; height: 8.55rem; border-radius: 9rem; background: rgba(255,255,255,.28); }
   .briefs2-lead{
     margin: 0; flex: 0 1 auto; max-width: 24rem;
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.35rem; line-height: 2.25rem; color: var(--c-white);
   }
   .briefs2-kicker{ margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1.4rem; }
-  .briefs2-kicker > span:first-child{ font-family: "Stolzl", sans-serif; font-weight: 400; font-size: 1.5rem; color: var(--c-white); }
+  .briefs2-kicker > span:first-child{ font-family: "stolzl", sans-serif; font-weight: 400; font-size: 1.5rem; color: var(--c-white); }
   .briefs2-kline{ display: block; width: 7.5rem; height: .22rem; border-radius: 9rem; background: var(--yellow); }
 
   /* ── Рядок табів ── */
@@ -751,7 +751,7 @@
     position: relative; z-index: 2;
     background: transparent; border: 0; cursor: pointer;
     padding: 1.6rem 2.4rem;
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.35rem; line-height: 1; color: var(--c-white);
     white-space: nowrap; transition: color .25s ease;
   }
@@ -786,7 +786,7 @@
     padding: .55rem 1.5rem;
     border: .1rem solid var(--yellow);
     border-radius: .45rem 1.5rem 1.5rem 1.5rem;
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.35rem; line-height: 2.25rem; color: var(--c-161616);
   }
   .briefs2-h3{
@@ -796,7 +796,7 @@
   }
   .briefs2-desc{
     margin: 2.4rem 0 0; max-width: 30rem;
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.35rem; line-height: 2.25rem; color: var(--c-222222);
   }
   .briefs2-btn{
@@ -804,7 +804,7 @@
     display: inline-flex; align-items: center; justify-content: center;
     padding: .8rem 1.8rem; border-radius: 3rem;
     background: var(--c-6D00F1); color: var(--c-white);
-    font-family: "Stolzl", sans-serif; font-weight: 500;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.35rem; line-height: 1.65rem; text-decoration: none;
   }
   /* жовта плашка + шар — координати з макета (відносно карточки 104.8×39.4rem) */
@@ -866,7 +866,7 @@
   .briefs2-head{ display: flex; flex-direction: column; align-items: flex-start; gap: 1.4rem; margin-bottom: 2rem; }
   .briefs2-title{ margin: 0; font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 3.2rem; line-height: 1.1; color: var(--c-white); }
   .briefs2-vline{ display: none; }
-  .briefs2-lead{ margin: 0; font-family: "Stolzl", sans-serif; font-size: 1.6rem; line-height: 1.5; color: var(--c-white); }
+  .briefs2-lead{ margin: 0; font-family: "stolzl", sans-serif; font-size: 1.6rem; line-height: 1.5; color: var(--c-white); }
   .briefs2-kicker{ display: none; }
   /* пілюлі-таби ховаємо — замість них стрілковий навігатор нижче */
   .briefs--v2 .briefs-tabs{ display: none; }
@@ -887,15 +887,15 @@
   .briefs2-tabarrow:active{ transform: scale(.94); }
   .briefs2-tabnav-label{
     flex: 1 1 auto; min-width: 0; text-align: center;
-    font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 1.9rem;
+    font-family: "Unbounded", sans-serif; font-weight: 500; font-size: 1.9rem;
     line-height: 1.1; color: var(--c-white);
   }
   .briefs2-card{ background: var(--c-white); border-radius: 3rem; padding: 2rem 2.2rem; display: flex; flex-direction: column; }
   .briefs2-left{ display: flex; flex-direction: column; align-items: flex-start; }
-  .briefs2-tag{ display: inline-flex; padding: .6rem 1.6rem; border: .1rem solid var(--yellow); border-radius: .6rem 2rem 2rem 2rem; font-family: "Stolzl", sans-serif; font-size: 1.5rem; color: var(--c-161616); }
+  .briefs2-tag{ display: inline-flex; padding: .6rem 1.6rem; border: .1rem solid var(--yellow); border-radius: .6rem 2rem 2rem 2rem; font-family: "stolzl", sans-serif; font-size: 1.5rem; color: var(--c-161616); }
   .briefs2-h3{ margin: 1.6rem 0 0; font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 2.2rem; line-height: 1.2; color: var(--c-222222); }
-  .briefs2-desc{ margin: 1.4rem 0 0; font-family: "Stolzl", sans-serif; font-size: 1.55rem; line-height: 1.45; color: var(--c-222222); }
-  .briefs2-btn{ margin-top: 2rem; display: flex; width: 100%; align-items: center; justify-content: center; padding: 1.2rem 2.4rem; border-radius: 3rem; background: var(--c-6D00F1); color: var(--c-white); font-family: "Stolzl", sans-serif; font-weight: 500; font-size: 1.6rem; text-decoration: none; }
+  .briefs2-desc{ margin: 1.4rem 0 0; font-family: "stolzl", sans-serif; font-size: 1.55rem; line-height: 1.45; color: var(--c-222222); }
+  .briefs2-btn{ margin-top: 2rem; display: flex; width: 100%; align-items: center; justify-content: center; padding: 1.2rem 2.4rem; border-radius: 3rem; background: var(--c-6D00F1); color: var(--c-white); font-family: "stolzl", sans-serif; font-weight: 400; font-size: 1.6rem; text-decoration: none; }
   .briefs2-visual{ position: relative; width: 100%; height: 23rem; margin-top: 1.2rem; display: flex; align-items: center; justify-content: center; overflow: visible; }
   /* жовта підложка (плашка) ПІД завитком — повертаємо */
   .briefs2-visual::before{
@@ -1002,7 +1002,7 @@
   }
   .testimonials .t-role{
     margin-top: .7rem;
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.2rem; color: var(--c-white); opacity: .4;
   }
   .testimonials .t-rate{
@@ -1010,10 +1010,10 @@
     display: grid; place-items: center;
     background: url("/img/testimonials/star.svg") center/contain no-repeat;
     color: var(--c-161616);
-    font-family: "Stolzl", sans-serif; font-weight: 500; font-size: 1.05rem;
+    font-family: "stolzl", sans-serif; font-weight: 400; font-size: 1.05rem;
   }
   .testimonials .t-text{
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.35rem; line-height: 2.25rem; color: var(--c-white);
   }
   /* ширина карточки 550px@1920 = 41.25rem */
@@ -1070,7 +1070,7 @@
     border: .1rem solid var(--c-white);
     border-radius: .45rem 1.5rem 1.5rem 1.5rem;
     background: transparent;
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.35rem; line-height: 2.25rem; color: var(--c-161616);
   }
   .aboutk--v2 .aboutk-title{
@@ -1081,7 +1081,7 @@
   .aboutk--v2 .aboutk-text{
     margin: 0; width: 47rem; max-width: 100%;
     display: flex; flex-direction: column; gap: .9rem;   /* 12px між абзацами як у макеті */
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.35rem; line-height: 2.1rem; color: var(--c-161616);
   }
   .aboutk--v2 .aboutk-text p{ margin: 0; }
@@ -1093,7 +1093,7 @@
     display: inline-flex; align-items: center; justify-content: center;
     padding: .8rem 1.8rem; border-radius: 3rem;
     background: var(--c-6D00F1); color: var(--c-white);
-    font-family: "Stolzl", sans-serif; font-weight: 500;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.35rem; line-height: 1.65rem; text-decoration: none;
   }
 
@@ -1110,7 +1110,7 @@
   }
   .aboutk-quote-author{
     margin: 0; text-align: right;
-    font-family: "Stolzl", sans-serif; font-weight: 400;
+    font-family: "stolzl", sans-serif; font-weight: 400;
     font-size: 1.2rem; line-height: 2.1rem; color: var(--c-161616);
   }
   .aboutk-quote-author strong{ font-weight: 700; }
@@ -1126,15 +1126,15 @@
   /* «розпускаємо» обгортку контенту, щоб керувати порядком усіх елементів через order:
      pill → title → опис → ФОТО → цитата → КНОПКА(найнижча) */
   .aboutk--v2 .aboutk-content{ display: contents; }
-  .aboutk--v2 .aboutk-pill{ order: 1; align-self: flex-start; display: inline-flex; padding: .6rem 1.6rem; border: .1rem solid var(--c-white); border-radius: .6rem 2rem 2rem 2rem; font-family: "Stolzl", sans-serif; font-size: 1.5rem; color: var(--c-161616); }
+  .aboutk--v2 .aboutk-pill{ order: 1; align-self: flex-start; display: inline-flex; padding: .6rem 1.6rem; border: .1rem solid var(--c-white); border-radius: .6rem 2rem 2rem 2rem; font-family: "stolzl", sans-serif; font-size: 1.5rem; color: var(--c-161616); }
   .aboutk--v2 .aboutk-title{ order: 2; margin: 0; font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 3rem; color: var(--c-161616); }
-  .aboutk--v2 .aboutk-text{ order: 3; margin: 0; font-family: "Stolzl", sans-serif; font-size: 1.6rem; line-height: 1.5; color: var(--c-161616); }
+  .aboutk--v2 .aboutk-text{ order: 3; margin: 0; font-family: "stolzl", sans-serif; font-size: 1.6rem; line-height: 1.5; color: var(--c-161616); }
   .aboutk--v2 .aboutk-founder{ order: 4; position: static; width: 100%; max-width: 48rem; height: auto; align-self: center; margin: 0 auto; border-radius: 2.4rem; }
   .aboutk-quote{ order: 5; position: static; display: flex; flex-direction: column; gap: 1.4rem; }
   .aboutk--v2 .aboutk-swirl{ display: none; }   /* декоративний завиток у стеку стирчав за картку */
-  .aboutk--v2 .aboutk-btn{ order: 6; width: 100%; display: flex; align-items: center; justify-content: center; padding: 1.4rem 2.4rem; border-radius: 3rem; background: var(--c-6D00F1); color: var(--c-white); font-family: "Stolzl", sans-serif; font-weight: 500; font-size: 1.6rem; text-decoration: none; }
+  .aboutk--v2 .aboutk-btn{ order: 6; width: 100%; display: flex; align-items: center; justify-content: center; padding: 1.4rem 2.4rem; border-radius: 3rem; background: var(--c-6D00F1); color: var(--c-white); font-family: "stolzl", sans-serif; font-weight: 400; font-size: 1.6rem; text-decoration: none; }
   .aboutk-quote-text{ margin: 0; font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 2rem; color: var(--c-161616); }
-  .aboutk-quote-author{ margin: 0; font-family: "Stolzl", sans-serif; font-size: 1.4rem; color: var(--c-161616); }
+  .aboutk-quote-author{ margin: 0; font-family: "stolzl", sans-serif; font-size: 1.4rem; color: var(--c-161616); }
   .aboutk-quote-author strong{ font-weight: 700; }
 }
 

@@ -141,7 +141,7 @@ function CaseMeta({ work, ui: UI, locale }: { work: CaseItem; ui: UIStrings; loc
   return (
     <>
       <div className="font-sans text-[16px] text-white/40">{catsLocalized}</div>
-      <h1 className="mt-3 font-sans font-medium leading-[1.05] text-3xl lg:text-4xl xl:text-[44px] text-white">
+      <h1 className="mt-3 font-sans font-normal leading-[1.05] text-3xl lg:text-4xl xl:text-[44px] text-white">
         {work.title.split(' ')[0]}
         <span className="text-sun"> {work.title.split(' ').slice(1).join(' ')}</span>
       </h1>
@@ -318,7 +318,7 @@ export default function CaseDetail({
                       <div key={i} className="col-span-12 reveal py-3 md:py-6">
                         <div className="max-w-[68ch]">
                           {item.heading && (
-                            <div className="font-sans font-medium text-[18px] text-sun mb-3">
+                            <div className="font-sans font-normal text-[18px] text-sun mb-3">
                               {item.heading}
                             </div>
                           )}

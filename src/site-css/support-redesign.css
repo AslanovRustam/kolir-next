@@ -85,7 +85,7 @@
     border-radius: 1rem 2.4rem 2.4rem 2.4rem !important;
     border-top-left-radius: 1rem !important;
     color: var(--c-white) !important;
-    font-family: "Stolzl", sans-serif !important; font-weight: 400 !important;
+    font-family: "stolzl", sans-serif !important; font-weight: 400 !important;
     font-size: 1.35rem !important; line-height: 1.4rem !important;
   }
   .kolir-page.support-page .hero .hero-title.support-title{
@@ -114,7 +114,7 @@
   }
   .kolir-page.support-page .hero .support-hero-desc{
     margin: 0 !important; max-width: 37.5rem !important;
-    font-family: "Stolzl", sans-serif !important; font-weight: 400 !important;
+    font-family: "stolzl", sans-serif !important; font-weight: 400 !important;
     font-size: 1.35rem !important; line-height: 2.25rem !important;
     color: var(--c-white) !important;
   }
@@ -131,7 +131,7 @@
     padding: .8rem 1.8rem !important; height: auto !important; min-height: 0 !important;
     border-radius: 3rem !important;
     background: var(--yellow) !important; color: var(--c-5e00cf) !important;
-    font-family: "Stolzl", sans-serif !important; font-weight: 500 !important;
+    font-family: "stolzl", sans-serif !important; font-weight: 400 !important;
     font-size: 1.35rem !important; line-height: 1.65rem !important;
     box-shadow: 0 0 1.9rem rgba(255,255,255,.25) !important;
   }
@@ -256,7 +256,7 @@
   .kolir-page.support-page .support-project-card .support-button{
     min-height: 0 !important; height: auto !important;
     padding: .8rem 1.8rem !important;
-    font-size: 1.35rem !important; font-weight: 500 !important;
+    font-size: 1.35rem !important; font-weight: 400 !important;
     line-height: 1.65rem !important; border-radius: 3rem !important;
   }
 }
@@ -264,7 +264,7 @@
   .kolir-page.support-page .support-project-card .support-button{
     min-height: 0 !important; height: auto !important;
     padding: 1.1rem 2.2rem !important;
-    font-size: 1.6rem !important; font-weight: 500 !important;
+    font-size: 1.6rem !important; font-weight: 400 !important;
     border-radius: 3rem !important;
   }
 }

@@ -63,9 +63,9 @@
   --color-sunbright: #ffe373;
   --color-cream: #f9f5ff;
 
-  --font-sans: 'Stolzl', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Stolzl', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Stolzl', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'stolzl', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'stolzl', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'stolzl', ui-sans-serif, system-ui, sans-serif;
 
   --tracking-tightest: -0.02em;
 }
@@ -96,7 +96,7 @@
   background: #222222;
   color: #ffffff;
   min-height: 100vh;
-  font-family: 'Stolzl', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'stolzl', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -114,7 +114,7 @@
 .portfolio-root h2,
 .portfolio-root h3,
 .portfolio-root h4 {
-  font-family: 'Stolzl', system-ui, sans-serif;
+  font-family: 'stolzl', system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
 .portfolio-root ::selection {

@@ -240,7 +240,7 @@ html.lenis, html.lenis body { height: auto; }
 .lang-cap-b{
   font: inherit;
   font-size: 1.2rem;
-  font-weight: 500;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: .12em;
   line-height: 1;
@@ -335,7 +335,7 @@ html.lenis, html.lenis body { height: auto; }
 .kform-row { display: flex; flex-direction: column; gap: .7rem; }
 .kform-label {
   font-size: 1.35rem;
-  font-weight: 500;
+  font-weight: 400;
   color: #2b1d52;
   letter-spacing: .01em;
 }
@@ -380,7 +380,7 @@ html.lenis, html.lenis body { height: auto; }
   align-self: flex-start;
   font: inherit;
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 500;
   color: #fff;
   background: #5E00CF;
   border: none;

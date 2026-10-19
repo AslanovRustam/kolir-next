@@ -32,7 +32,7 @@ export default function WorkCard({
         </div>
       </div>
       <div className="flex items-baseline justify-between gap-2 mt-3">
-        <div className="font-sans font-medium text-[18px] leading-tight text-white truncate">
+        <div className="font-sans font-normal text-[18px] leading-tight text-white truncate">
           {work.title}
         </div>
         <div className="font-sans font-normal text-[15px] text-white/40 shrink-0">

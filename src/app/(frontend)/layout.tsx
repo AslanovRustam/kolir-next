@@ -44,6 +44,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = await getLocale()
   return (
     <html lang={locale}>
+      <head>
+        {/* Adobe Fonts (Typekit): Stolzl замість self-hosted файлів з /fonts */}
+        <link rel="preconnect" href="https://use.typekit.net" crossOrigin="" />
+        <link rel="preconnect" href="https://p.typekit.net" crossOrigin="" />
+        <link rel="stylesheet" href="https://use.typekit.net/acq3mav.css" />
+      </head>
       <body className="kolir-body">
         <GoogleAnalytics />
         <HeaderServer />
