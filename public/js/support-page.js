@@ -38,7 +38,14 @@
         clone.dataset.logoIndex = String(logoIndex);
         clone.dataset.copy = String(copy);
         clone.classList.remove('is-active');
-        if (copy !== middleCopy) clone.setAttribute('aria-hidden', 'true');
+        // Копії для безшовної петлі ховаємо від скрінрідерів (aria-hidden) і
+        // прибираємо з Tab-порядку (tabindex=-1): кнопка всередині aria-hidden, на
+        // яку можна потрапити Tab-ом, — помилка доступності (Lighthouse). inert тут
+        // не підходить: видимі копії мають лишатися клікабельними мишею.
+        if (copy !== middleCopy) {
+          clone.setAttribute('aria-hidden', 'true');
+          clone.setAttribute('tabindex', '-1');
+        }
         track.appendChild(clone);
       });
     }

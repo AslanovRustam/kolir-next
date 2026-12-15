@@ -388,14 +388,19 @@ export default function Briefs({
           </div>
 
           {/* Мобільний навігатор брифів: стрілки + назва поточної категорії */}
-          <div className="briefs2-tabnav" aria-hidden="true">
-            <button className="briefs2-tabarrow briefs2-tabarrow--prev" type="button" aria-label="Попередній" onClick={() => go(idx - 1)}>
+          {/* На мобілці пілюлі-таби display:none, тож цей навігатор — ЄДИНА навігація
+              по брифах: без aria-hidden (інакше скрінрідер/AI-агент її не бачать, а
+              кнопки лишались фокусованими всередині aria-hidden — помилка Lighthouse).
+              На десктопі блок display:none — і так прихований від усіх. */}
+          <div className="briefs2-tabnav">
+            <button className="briefs2-tabarrow briefs2-tabarrow--prev" type="button" aria-label={locale === 'en' ? 'Previous brief' : 'Попередній бриф'} onClick={() => go(idx - 1)}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                 <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <span className="briefs2-tabnav-label">{t.label}</span>
-            <button className="briefs2-tabarrow briefs2-tabarrow--next" type="button" aria-label="Наступний" onClick={() => go(idx + 1)}>
+            {/* aria-live: після натискання стрілки скрінрідер озвучить нову категорію */}
+            <span className="briefs2-tabnav-label" aria-live="polite">{t.label}</span>
+            <button className="briefs2-tabarrow briefs2-tabarrow--next" type="button" aria-label={locale === 'en' ? 'Next brief' : 'Наступний бриф'} onClick={() => go(idx + 1)}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                 <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
