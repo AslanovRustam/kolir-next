@@ -63,39 +63,36 @@ export default function Header({
 
   // Перемикач мови: soft-навігація БЕЗ перезавантаження документа (зображення й ін.
   // ассети не тягнуться заново — React зберігає DOM з тим самим src).
-  //   router.push  — змінює URL на іншу локаль;
-  //   router.refresh — інвалідує router cache і перезабирає ВСІ RSC поточного роуту,
-  //     включно зі спільним layout (<html lang>) і HeaderServer (лейбли/locale). Без
-  //     refresh спільний layout не перерендерився б, а /en/{p} і /{p} (той самий
-  //     внутрішній рут після proxy-rewrite) віддали б закешовану локаль.
+  // /{p} і /en/{p} — різні внутрішні роути (app/(frontend)/[lang] = uk | en), тож
+  // router.push сам перезабирає кореневий layout (<html lang>, HeaderServer) для
+  // нової мови — router.refresh не потрібен.
   const switchLang = (href: string) => {
     router.push(href)
-    router.refresh()
   }
+  // Активна мова — <span aria-current>, а не посилання саме на себе (SEO: без
+  // self-link; a11y: скрінрідер чує поточну мову). Стилі — по класу, не по тегу.
+  const langButton = (code: 'uk' | 'en', label: string, href: string) =>
+    locale === code ? (
+      <span className="lang-cap-b is-active" aria-current="true">
+        {label}
+      </span>
+    ) : (
+      <a
+        className="lang-cap-b"
+        href={href}
+        hrefLang={code}
+        onClick={(e) => {
+          e.preventDefault()
+          switchLang(href)
+        }}
+      >
+        {label}
+      </a>
+    )
   const langButtons = (mob = false) => (
     <div className={`lang-cap${mob ? ' lang-cap--mob' : ''}`}>
-      <a
-        className={`lang-cap-b${locale === 'uk' ? ' is-active' : ''}`}
-        href={ukHref}
-        hrefLang="uk"
-        onClick={(e) => {
-          e.preventDefault()
-          switchLang(ukHref)
-        }}
-      >
-        UA
-      </a>
-      <a
-        className={`lang-cap-b${locale === 'en' ? ' is-active' : ''}`}
-        href={enHref}
-        hrefLang="en"
-        onClick={(e) => {
-          e.preventDefault()
-          switchLang(enHref)
-        }}
-      >
-        EN
-      </a>
+      {langButton('uk', 'UA', ukHref)}
+      {langButton('en', 'EN', enHref)}
     </div>
   )
 

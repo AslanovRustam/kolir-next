@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { getPayload } from 'payload'
 import config from '../payload.config'
-import { getLocale } from '../lib/locale'
+import { getLocale, type Locale } from '../lib/locale'
 import { localeHref } from '../lib/localeHref'
 
 const SOCIALS: { href: string; label: string; icon: string; enOnly?: boolean }[] = [
@@ -15,8 +15,9 @@ const SOCIALS: { href: string; label: string; icon: string; enOnly?: boolean }[]
   { href: 'https://www.threads.net/@kolir_agency', label: 'Threads', icon: '/img/threads.svg' },
 ]
 
-export default async function Footer() {
-  const locale = await getLocale()
+// locale — явно лише з глобального 404 (там немає [lang] і сховища локалі).
+export default async function Footer({ locale: forced }: { locale?: Locale } = {}) {
+  const locale = forced ?? (await getLocale())
   const payload = await getPayload({ config })
   const f = await payload.findGlobal({ slug: 'footer', locale })
   const copy = f.copy || '© 2026 Kolir Agency. Усі права захищено.'

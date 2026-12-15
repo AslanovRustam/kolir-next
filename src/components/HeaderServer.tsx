@@ -1,12 +1,13 @@
 import { getPayload } from 'payload'
 import config from '../payload.config'
-import { getLocale } from '../lib/locale'
+import { getLocale, type Locale } from '../lib/locale'
 import Header, { type HeaderLabels } from './Header'
 
 // Серверна обгортка: тягне лейбли хедера з CMS за локаллю. URL-версії для перемикача
 // мови рахує клієнтський Header через usePathname() (щоб не «замерзали» на soft-навігації).
-export default async function HeaderServer() {
-  const locale = await getLocale()
+// locale — явно лише з глобального 404 (там немає [lang] і сховища локалі).
+export default async function HeaderServer({ locale: forced }: { locale?: Locale } = {}) {
+  const locale = forced ?? (await getLocale())
 
   const payload = await getPayload({ config })
   const h = await payload.findGlobal({ slug: 'header', locale })
