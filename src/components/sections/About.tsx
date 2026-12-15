@@ -20,7 +20,7 @@ export default async function About() {
           <img
             className="aboutk-founder"
             src="/img/about/founder.webp"
-            alt="Олександр Лимарчук — засновник Kolir"
+            alt={t('Олександр Лимарчук — засновник Kolir')}
           />
 
           <div className="aboutk-content" data-reveal="right">

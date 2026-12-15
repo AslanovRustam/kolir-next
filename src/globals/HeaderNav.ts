@@ -1,4 +1,5 @@
 import type { GlobalConfig } from 'payload'
+import { revalidateSiteAfterGlobal } from '../lib/revalidate'
 
 // Лейбли навігації + CTA хедера. Локалізовані (uk/en). Хедер — клієнтський
 // компонент, тож тягнемо ці значення на сервері (layout/HeaderServer) і
@@ -7,6 +8,8 @@ export const HeaderNav: GlobalConfig = {
   slug: 'header',
   label: 'Хедер · Навігація',
   access: { read: () => true },
+  // Скидає ISR-кеш сторінок після збереження (lib/revalidate.ts)
+  hooks: { afterChange: [revalidateSiteAfterGlobal] },
   fields: [
     { name: 'navServices', type: 'text', localized: true },
     { name: 'navPortfolio', type: 'text', localized: true },

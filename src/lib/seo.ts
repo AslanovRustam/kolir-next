@@ -28,7 +28,7 @@ export function pageMeta({
   description: string
   /** Абсолютний шлях від кореня БЕЗ /en, напр. '/portfolio' (головна — ''). */
   path: string
-  /** Поточна локаль сторінки (з getLocale()). */
+  /** Поточна локаль сторінки (з localeFromParams(params)). */
   locale: Locale
   /** У яких локалях сторінка існує (для hreflang; за замовч. обидві). */
   avail?: { uk: boolean; en: boolean }
