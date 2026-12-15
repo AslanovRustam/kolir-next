@@ -151,7 +151,11 @@ export default function Header({
       </div>
 
       {/* Fullscreen mobile menu */}
-      <div className={`m-menu${open ? ' is-open' : ''}`} aria-hidden={!open}>
+      {/* inert: закрите меню лише візуально приховане (opacity), тож без inert його
+          посилання лишались у Tab-порядку при aria-hidden=true — помилка доступності
+          (Lighthouse: «ARIA hidden element must not be focusable»). aria-hidden
+          лишаємо — на нього спираються стилі /support. */}
+      <div className={`m-menu${open ? ' is-open' : ''}`} aria-hidden={!open} inert={!open}>
         <div className="m-menu-card">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>
