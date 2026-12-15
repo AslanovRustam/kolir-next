@@ -68,7 +68,9 @@ export default function SupportPortfolioSwiper() {
         d.className = 'p-progress-dot' + (i === 0 ? ' is-active' : '')
         d.setAttribute('role', 'button')
         d.setAttribute('tabindex', '0')
-        d.setAttribute('aria-label', `Go to slide ${i + 1}`)
+        // Точки — робочі кнопки (клік/Enter гортають слайдер), тому контейнер
+        // .p-progress НЕ має aria-hidden. Мову беремо з <html lang>.
+        d.setAttribute('aria-label', document.documentElement.lang === 'en' ? `Go to slide ${i + 1}` : `Перейти до слайда ${i + 1}`)
         d.addEventListener('click', () => swRef.current?.slideToLoop(i))
         d.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {

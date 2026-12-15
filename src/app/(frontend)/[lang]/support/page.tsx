@@ -590,7 +590,7 @@ export default async function SupportPage({ params }: { params: Promise<{ lang: 
                 </div>
               </div>
 
-              <div className="p-progress" aria-hidden="true">
+              <div className="p-progress">
                 <span className="p-progress-bar" id="pProgressBar" />
               </div>
             </div>
