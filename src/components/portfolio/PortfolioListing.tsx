@@ -1,11 +1,25 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { CASES } from '../../data/cases'
 import { localizeCase } from '../../lib/localizeCase'
 import Filters from './Filters'
 import WorkCard from './WorkCard'
-import { getUI, getCatLabels, getSortOptions, type FilterKey, type SortKey } from './i18n'
+import { CATEGORIES, getUI, getCatLabels, getSortOptions, type FilterKey, type SortKey } from './i18n'
+
+const subscribeHash = (cb: () => void) => {
+  window.addEventListener('hashchange', cb)
+  return () => window.removeEventListener('hashchange', cb)
+}
+const categoryFromHash = (hash: string): FilterKey | undefined => {
+  let key = ''
+  try {
+    key = decodeURIComponent(hash.slice(1)).toLowerCase()
+  } catch {
+    return undefined // битий %-escape у якорі
+  }
+  return CATEGORIES.find((c) => c !== 'All' && c.toLowerCase() === key)
+}
 
 export default function PortfolioListing({
   locale = 'uk',
@@ -15,7 +29,12 @@ export default function PortfolioListing({
   /** Ids видимих на цій локалі кейсів (рахується на сервері по наявності картинок). */
   allowedIds?: string[]
 }) {
-  const [filter, setFilter] = useState<FilterKey>('All')
+  // Фільтр з якоря: /portfolio#web, #branding, #motion … (посилання «Усі кейси» зі
+  // сторінок послуг). Саме якір, а не ?query: сторінка статична (ISR) і не читає
+  // searchParams на сервері. Вибір користувача в дропдауні має пріоритет.
+  const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => '')
+  const [picked, setFilter] = useState<FilterKey | null>(null)
+  const filter: FilterKey = picked ?? categoryFromHash(hash) ?? 'All'
   const [sort, setSort] = useState<SortKey>('newest')
 
   const localizedAll = useMemo(() => {

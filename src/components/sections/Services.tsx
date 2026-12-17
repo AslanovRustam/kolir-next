@@ -28,8 +28,11 @@ export default function Services({
   id = 'Services',
   className,
   showKicker = false,
+  hrefs,
 }: {
   content: ServicesContent
+  /** Посилання карток на сторінки послуг (головна); без них картки — не лінки. */
+  hrefs?: string[]
   /** id секції (якір). Головна лишається #Services, /spilnota має власний. */
   id?: string
   /** Додатковий клас-модифікатор секції (сітка/типографіка під сторінку). */
@@ -129,7 +132,7 @@ export default function Services({
 
           <div className="services-grid" data-reveal-stagger>
             {SVC.map((s, i) => (
-              <a className="svc" key={i}>
+              <a className="svc" key={i} href={hrefs?.[i]}>
                 <svg className="svc-corner" aria-hidden="true" focusable="false">
                   <use href="#svcCorner" />
                 </svg>

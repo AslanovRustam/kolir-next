@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { CASES } from '../data/cases'
 import { caseLocales } from '../lib/caseLocales'
+import { SERVICES } from '../data/services'
 
 const SITE = 'https://www.kolir.agency'
 
@@ -38,6 +39,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const path of staticPaths) {
     entries.push({ url: ukUrl(path) }, { url: enUrl(path) })
+  }
+
+  // Сторінки послуг — поки лише uk: EN-тексти не перекладені (noindex на /en).
+  for (const path of ['/services', ...SERVICES.map((s) => `/services/${s.slug}`)]) {
+    entries.push({ url: ukUrl(path) })
   }
 
   // Кейси — лише в тих локалях, де кейс видимий (є картинки).

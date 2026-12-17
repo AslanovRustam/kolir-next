@@ -147,3 +147,18 @@ export function caseCreativeWorkLd(work: CaseItem, locale: Locale) {
     inLanguage: locale,
   }
 }
+
+/** Service для сторінки послуги: провайдер — організація (за @id). */
+export function serviceLd(locale: Locale, s: { name: string; description: string; path: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: s.name,
+    description: s.description,
+    url: absUrl(s.path, locale),
+    serviceType: s.name,
+    provider: ORG_REF,
+    areaServed: 'Worldwide',
+    inLanguage: locale === 'en' ? 'en' : 'uk',
+  }
+}

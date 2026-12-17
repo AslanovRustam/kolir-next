@@ -2,6 +2,8 @@ import { getPayload } from 'payload'
 import config from '../../payload.config'
 import { getLocale } from '../../lib/locale'
 import Services, { type ServicesContent, type ServiceCard } from './Services'
+import { HOME_CARD_SLUGS } from '../../data/services'
+import { localeHref } from '../../lib/localeHref'
 
 // uk-дефолти на випадок порожніх полів
 const FALLBACK: ServicesContent = {
@@ -53,5 +55,8 @@ export default async function ServicesServer() {
     cards,
   }
 
-  return <Services content={content} />
+  // Картки ведуть на сторінки послуг за порядком у CMS (див. HOME_CARD_SLUGS).
+  const hrefs = cards.map((_, i) => (HOME_CARD_SLUGS[i] ? localeHref(`/services/${HOME_CARD_SLUGS[i]}`, locale) : undefined))
+
+  return <Services content={content} hrefs={hrefs.filter((h): h is string => Boolean(h))} />
 }

@@ -47,7 +47,7 @@ export default function Header({
   // EN-навігація живе під /en (внутрішні лінки), uk — на корені.
   const p = (href: string) => (locale === 'en' ? `/en${href === '/' ? '' : href}` : href)
   const NAV = [
-    { href: p('/#Services'), label: labels.services },
+    { href: p('/services'), label: labels.services },
     { href: p('/portfolio'), label: labels.portfolio },
     { href: p('/#briefs'), label: labels.brief },
     { href: p('/#contact'), label: labels.contact },
