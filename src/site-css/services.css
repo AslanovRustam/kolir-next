@@ -60,29 +60,6 @@
 .sp-included-card { padding: 2.8rem 2.6rem 3.2rem; }
 .sp-included-card .about-card-title { font-size: 2rem; }
 
-/* ── Картки-посилання на послуги (/services) ───────────────────────────── */
-.sp-links {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem;
-  margin: 0; padding: 0; list-style: none;
-}
-.sp-link-card {
-  position: relative; display: flex; flex-direction: column; height: 100%;
-  padding: 3.2rem 3rem 3.6rem; border-radius: var(--rInner);
-  background: var(--c-380279); color: var(--c-white); text-decoration: none;
-  transition: background .3s ease, transform .3s ease;
-}
-.sp-link-card:hover { background: var(--inner); transform: translateY(-.4rem); }
-.sp-link-title {
-  margin: 0 5rem 1.2rem 0;
-  font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 2.4rem; line-height: 1.2;
-}
-.sp-link-text { margin: 0; font-family: "stolzl", sans-serif; font-size: 1.6rem; line-height: 1.6; color: rgba(255,255,255,.75); }
-.sp-link-arrow {
-  position: absolute; top: 2.6rem; right: 2.6rem;
-  display: grid; place-items: center; width: 4.4rem; height: 4.4rem; border-radius: 50%;
-  background: var(--yellow); color: var(--inner); font-size: 1.8rem;
-}
-
 /* ── 4. Задачі ─────────────────────────────────────────────────────────── */
 .sp-scenarios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem; }
 .sp-scenario {
@@ -222,7 +199,7 @@
   display: inline-flex; align-items: center; min-height: 4.4rem; padding: .8rem 2rem;
   border: .2rem solid var(--yellow); border-radius: 1rem 2.4rem 2.4rem 2.4rem;
   font-family: "stolzl", sans-serif; font-size: 1.6rem; color: var(--c-white); text-decoration: none;
-  transition: background .2s ease, color .2s ease;
+  transition: background .2s ease, color .2s ease, transform .25s cubic-bezier(.22,.61,.36,1);
 }
 .sp-chip:hover { background: var(--yellow); color: var(--inner); }
 .sp-contact { margin-top: 9rem; }
@@ -234,15 +211,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sp-link-card, .sp-case-img img, .sp-faq-ico::before, .sp-faq-ico::after { transition: none; }
-  .sp-link-card:hover { transform: none; }
+  .sp-case-img img, .sp-faq-ico::before, .sp-faq-ico::after { transition: none; }
   .sp-case:hover .sp-case-img img { transform: none; }
 }
 
 /* ── Планшет ≤1199 ─────────────────────────────────────────────────────── */
 @media (max-width: 1199px) {
   .sp-included { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sp-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sp-other { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sp-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sp-hero-title { font-size: 4.2rem; }
@@ -263,13 +238,12 @@
   .sp-hero-title { font-size: 3rem; }
   .sp-hero-cta { flex-direction: column; }
   .sp-hero-cta .about-btn { width: 100%; }
-  .sp-included, .sp-links, .sp-scenarios, .sp-cases, .sp-reviews, .sp-other { grid-template-columns: 1fr; }
+  .sp-included, .sp-scenarios, .sp-cases, .sp-reviews, .sp-other { grid-template-columns: 1fr; }
   .sp-included { gap: 1.6rem; }
   .sp-step { grid-template-columns: 4.4rem minmax(0, 1fr); gap: 1.2rem 1.6rem; padding: 2.4rem 0; }
   .sp-step-time { grid-column: 2; justify-self: start; }
   .sp-step-num { font-size: 2rem; }
   .sp-step-title, .sp-scenario-title { font-size: 1.9rem; }
-  .sp-link-title { font-size: 2.1rem; }
   .sp-review { padding: 2.8rem 2.4rem; }
   .sp-review-text { font-size: 1.6rem; }
   .sp-faq-q h3 { font-size: 1.7rem; }
@@ -278,3 +252,7 @@
   .sp-cta-btns .about-btn { width: 100%; }
   .sp-contact { margin-top: 6rem; }
 }
+
+/* ── /services: жовта плитка послуг з головної (компонент Services) ───── */
+.sp-svc { margin-top: 9rem; }
+@media (max-width: 767px) { .sp-svc { margin-top: 6rem; } }

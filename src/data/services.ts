@@ -1,8 +1,7 @@
 // Сторінки послуг (/services і /services/[slug]). Чернетка текстів від клієнта
 // (17.12.2026), каркас з 11 блоків — за ТЗ «Kolir | Website - services pages».
-// Тексти поки лише українською; англійською — тільки SEO-мета і H1 (повний
-// переклад після затвердження UA). Тому EN-версії сторінок мають noindex і не
-// потрапляють у sitemap (див. services/[slug]/page.tsx, app/sitemap.ts).
+// UA-тексти — в об'єктах нижче, EN — у словнику EN наприкінці файлу
+// (localizeService / localizeHub).
 //
 // Блок 7 (ціни і терміни) на всіх сторінках приховано за рішенням клієнта.
 // Блок 8 (відгук) — лише де є відгук саме про цю послугу; ім'я шукаємо серед
@@ -405,3 +404,263 @@ export const HUB = {
 
 /** Порядок карток на головній (CMS home-services) → сторінки послуг. */
 export const HOME_CARD_SLUGS: ServiceSlug[] = ['positioning', 'identity', 'graphic-design', 'web-design', 'motion-design']
+
+// ── Англійські тексти ────────────────────────────────────────────────────────
+// Той самий порядок карток / етапів / питань, що в UA. Мета і H1 — у meta.en.
+type ServiceText = {
+  short: string
+  hubText: string
+  lead: string
+  primaryLabel: string
+  included: Card[]
+  scenarios: Card[]
+  steps: Step[]
+  stepsTotal?: string
+  faq: Faq[]
+  ctaLabels: string[]
+}
+
+const EN: Record<ServiceSlug, ServiceText> = {
+  positioning: {
+    short: 'Who you are, who you serve and how you differ, plus a name when you need one.',
+    hubText: 'We define who you are, who you serve and how you differ, and give the brand a name if it needs one.',
+    lead: 'We explain clearly who you are, who you serve and how you differ, so people choose your brand on purpose. We research the market and the audience, put your position into words and give your team the language to talk about it.',
+    primaryLabel: 'Discuss your project',
+    included: [
+      { title: 'Market and audience research', text: 'We look at what competitors offer and what your customers actually want.' },
+      { title: 'Positioning', text: 'A short statement of who the brand is for and why it beats the alternatives.' },
+      { title: 'Mission and values', text: 'Why the brand exists and what guides its decisions.' },
+      { title: 'Brand voice', text: 'How the brand speaks: tone, words, and what to avoid.' },
+      { title: 'Key messages', text: 'What we say to each audience and in which channels.' },
+      { title: 'Communication platform', text: 'One foundation for the website, social media, ads and sales.' },
+      { title: 'Storytelling', text: 'A brand story that is easy to retell.' },
+      { title: 'Naming, when you need a name', text: 'Options with a rationale, plus domain and social handle checks.' },
+    ],
+    scenarios: [
+      { title: 'Launching a new brand', text: 'First we define the position, then the name, logo and website, so everything works toward one idea.' },
+      { title: 'Rebranding', text: 'The company has grown, but the brand still describes what it used to be.' },
+      { title: 'Entering a new market', text: 'We test how your position, messages and name sound to a new audience and in another language.' },
+      { title: 'Lost among competitors', text: 'We find the difference customers will notice and remember.' },
+    ],
+    steps: [
+      { title: 'Brief', time: '1–2 days', text: 'We get to know your business, audience and plans.' },
+      { title: 'Research', time: '1–2 weeks', text: 'Market, competitors, interviews with your team and customers.' },
+      { title: 'Strategy session', time: '1 day', text: 'Together we choose the positioning direction.' },
+      { title: 'Brand platform', time: '1–2 weeks', text: 'Positioning, mission, values, voice, messages. Plus a name if it is part of the task.' },
+      { title: 'Presentation and handover', time: '2–3 days', text: 'A document your team, designers and contractors will work from.' },
+    ],
+    stepsTotal: 'About 4–6 weeks in total, longer with naming.',
+    faq: [
+      { q: 'How is positioning different from visual identity?', a: 'Positioning defines what the brand says and to whom. Visual identity expresses it through the logo, colours and typography. Meaning comes before form, so positioning usually goes first.' },
+      { q: 'Do you come up with names?', a: 'Yes, if the brand needs a new name or the current one holds it back. We look for a name after positioning, so it carries an idea that is already defined. We check domains and social handles and run a preliminary trademark search.' },
+      { q: 'What do I get at the end?', a: 'A brand platform document: positioning, mission, values, voice, key messages and sample copy. You can hand it to designers, marketers and your sales team.' },
+      { q: 'Can I order positioning together with identity and a website?', a: 'Yes, and it is the most convenient option: one team takes the brand from idea to launch. See the Visual Identity and Web Design pages.' },
+    ],
+    ctaLabels: ['Discuss your project'],
+  },
+  identity: {
+    short: 'A logo and a system that works on every touchpoint.',
+    hubText: 'Logo, colours, typography and rules, so the brand looks equally confident everywhere.',
+    lead: 'A logo is only the start. We build a system: mark, colours, typography and rules, so the brand looks equally confident on the website, in social media, on packaging and on a military patch.',
+    primaryLabel: 'Fill in the brief',
+    included: [
+      { title: 'Logo', text: 'A mark and wordmark that read well both as an app icon and on a billboard.' },
+      { title: 'Colour palette', text: 'Primary and secondary colours with codes for screen and print.' },
+      { title: 'Typography', text: 'A pair of typefaces for headings and body text, with usage rules.' },
+      { title: 'Graphic elements', text: 'Patterns, icons and shapes that make the style recognisable even without the logo.' },
+      { title: 'Logobook', text: 'A basic rule set to get started: logo, colours and typography.' },
+      { title: 'Brand book', text: 'The complete system: rules, examples and incorrect uses.' },
+      { title: 'Applications', text: 'Business cards, social media, merch, signage, patches.' },
+    ],
+    scenarios: [
+      { title: 'Starting a business', text: 'You need an image you can confidently show clients and investors, and won’t have to replace in a year.' },
+      { title: 'The brand has grown, the logo hasn’t', text: 'The company has changed, but the logo is still from day one. We update it and keep what customers recognise.' },
+      { title: 'Merger or new product line', text: 'Several brands need to become one system, or a new line needs its own identity.' },
+      { title: 'Military unit or civic initiative', text: 'Symbols, patches and a website that bring people together and build trust. We have done this for the 252nd Assault Battalion, the First Medical Battalion and the First International Legion.' },
+    ],
+    steps: [
+      { title: 'Brief', time: '1–2 days', text: 'Goals, audience, competitors, preferences.' },
+      { title: 'Research and moodboard', time: '3–5 days', text: 'We set the visual direction.' },
+      { title: 'Logo concepts', time: '1–2 weeks', text: 'We present several options and explain each one.' },
+      { title: 'Refinement', time: 'about a week', text: 'We polish the chosen option.' },
+      { title: 'System and brand book', time: '1–2 weeks', text: 'Colours, typography, graphics, applications, rules.' },
+      { title: 'Handover', time: '1–2 days', text: 'All files in the formats you need.' },
+    ],
+    stepsTotal: 'From 4 weeks in total.',
+    faq: [
+      { q: 'What is the difference between a logobook and a brand book?', a: 'A logobook covers the basics: logo, colours, typography and core rules. It is enough to get started. A brand book describes the whole system: graphic elements, applications, examples and incorrect uses. You need one when many people and contractors work with the brand.' },
+      { q: 'How many logo concepts do you show?', a: 'At the concept stage we present several distinct directions, each with the idea explained and shown in use. We then take the chosen one to the final version.' },
+      { q: 'How many revisions are included?', a: 'We agree the number of revision rounds in the estimate before we start, usually up to 3. That is enough, because we sign off key decisions at every stage.' },
+      { q: 'What file formats do you deliver?', a: 'Vector files for print, raster files for screens, versions for light and dark backgrounds. Everything is organised so your team can find what they need in a minute.' },
+      { q: 'Can I order just a logo?', a: 'Yes. But we recommend at least a logobook: without set colours and typography every new item will look different, and the brand will quickly blur.' },
+      { q: 'What affects the price?', a: 'The number of concepts, the scope of the brand book and the number of applications. After the brief we send an estimate with the list of work and timelines.' },
+    ],
+    ctaLabels: ['Fill in the logobook brief', 'Brand book brief'],
+  },
+  'graphic-design': {
+    short: 'Banners, presentations and print in one style.',
+    hubText: 'Banners, creatives, presentations and print that speak your brand’s language.',
+    lead: 'Every banner, presentation or flyer either strengthens your brand or dilutes it. We create materials that speak one language and move people to act.',
+    primaryLabel: 'Fill in the brief',
+    included: [
+      { title: 'Banners and ad creatives', text: 'Series for ad networks and social media in every format you need.' },
+      { title: 'Social media design', text: 'Post and story templates, covers, highlights.' },
+      { title: 'Presentations', text: 'For investors, sales and talks: a clear structure and clean design.' },
+      { title: 'Print', text: 'Business cards, flyers, brochures, print-ready files.' },
+      { title: 'Packaging and labels', text: 'From idea to production-ready artwork.' },
+      { title: 'Editorial design', text: 'Books, magazines, special projects.' },
+    ],
+    scenarios: [
+      { title: 'Ad campaign', text: 'You need a series of creatives for different formats and platforms, and they all have to look like one campaign.' },
+      { title: 'Product launch', text: 'Presentation, banners, packaging and posts, all ready by one date.' },
+      { title: 'An ongoing design partner', text: 'We take on the flow of tasks so your marketing never waits for design.' },
+      { title: 'A book or special project', text: 'Layout and design where every page matters, as in “15 Steps to Unity” and our work for Bukovel.' },
+    ],
+    steps: [
+      { title: 'Brief', time: '1 day', text: 'Task, formats, deadline.' },
+      { title: 'Key visual', time: '3–5 days', text: 'The concept the whole series rests on.' },
+      { title: 'Adaptations', time: '2–5 days', text: 'We roll it out to every format you need.' },
+      { title: 'Print or launch prep', time: '1–2 days', text: 'Final checks and file handover.' },
+    ],
+    stepsTotal: 'From 1 week in total.',
+    faq: [
+      { q: 'Do you take one-off tasks?', a: 'Yes, you can order a single banner or one presentation. For a regular flow of tasks, an ongoing partnership is more convenient.' },
+      { q: 'Can you work in our style if you didn’t create it?', a: 'Yes. We study your brand book and design to it. If there is no brand book, we will help you set down basic rules so everything stays consistent.' },
+      { q: 'Do you prepare files for print?', a: 'Yes. We prepare artwork to the printer’s requirements: bleeds, colour model, resolution. If needed, we talk to the printer directly.' },
+      { q: 'Do you adapt creatives to all formats?', a: 'Yes. Once the key visual is approved, we roll it out to every format the campaign needs.' },
+      { q: 'What affects the price?', a: 'The number of layouts and formats, the complexity of illustrations and the deadline. After the brief we send an estimate.' },
+    ],
+    ctaLabels: ['Fill in the brief'],
+  },
+  'web-design': {
+    short: 'A website that sells and looks like your brand.',
+    hubText: 'Websites and landing pages from structure to launch that explain and sell.',
+    lead: 'Your website is where the brand meets the customer. We design the structure, visuals and animation, then launch it, so it is clear for people and profitable for the business.',
+    primaryLabel: 'Fill in the brief',
+    included: [
+      { title: 'Structure and prototype', text: 'We decide what visitors see and in what order.' },
+      { title: 'UI design', text: 'Pages in your brand’s style.' },
+      { title: 'Responsive layout', text: 'The site is as easy to use on a phone as on a laptop.' },
+      { title: 'Animation', text: 'Motion that guides attention rather than distracting from it.' },
+      { title: 'Development', text: 'On WordPress, a custom build, or with AI automation.' },
+      { title: 'Basic SEO', text: 'Heading structure, meta tags, speed.' },
+      { title: 'Landing pages', text: 'One page for one goal: a sale, a sign-up, a lead.' },
+    ],
+    scenarios: [
+      { title: 'Your first website', text: 'The business is running, but there is nothing to show online. We build a site that explains who you are and why people should trust you.' },
+      { title: 'Redesign', text: 'The site is outdated, slow or doesn’t bring leads. We rework the structure and design and keep what works.' },
+      { title: 'Campaign landing page', text: 'A page for an ad, event or product launch where everything leads to one action.' },
+      { title: 'Product or app', text: 'UX/UI for services and platforms, as in Strichka, ICE Dating and Education LMS.' },
+    ],
+    steps: [
+      { title: 'Brief and analysis', time: '2–3 days', text: 'Goals, audience, competitors.' },
+      { title: 'Structure and prototype', time: 'about a week', text: 'Sitemap and wireframes.' },
+      { title: 'Design', time: '2–3 weeks', text: 'The home page first, then the other pages and responsive versions.' },
+      { title: 'Development', time: '2–4 weeks', text: 'Front-end build, animation, form integration.' },
+      { title: 'Testing and launch', time: '3–5 days', text: 'Device testing and going live.' },
+    ],
+    stepsTotal: 'A landing page takes from 3 weeks, a corporate website from 6.',
+    faq: [
+      { q: 'How long does a website take?', a: 'A landing page usually takes from 3 weeks, a multi-page site from 6. We give exact timelines after the brief, as they depend on the number of pages, the animation and how ready the copy is.' },
+      { q: 'Who writes the copy?', a: 'We can work with your copy or write it ourselves. Either way, we design the page structure and headings, because they decide whether people understand the site.' },
+      { q: 'Will I be able to edit the site myself?', a: 'Yes. We can build a custom admin panel or set up a ready-made CMS such as WordPress. Before launch we show you how to update the content.' },
+      { q: 'Do you do design only, without development?', a: 'Yes. We hand over Figma files with animation and notes for your developer.' },
+      { q: 'Do you do SEO?', a: 'During development we lay the groundwork: heading structure, meta tags, speed and responsive layout. Full-scale promotion is a separate service.' },
+      { q: 'What affects the price?', a: 'The number of pages and unique templates, animation, integrations and language versions. After the brief we send an estimate.' },
+    ],
+    ctaLabels: ['Fill in the website brief', 'Landing page brief'],
+  },
+  'motion-design': {
+    short: 'Animation and video that set your brand in motion.',
+    hubText: 'Logo animation, promo videos and playable ads that stick from the first seconds.',
+    lead: 'Motion gets noticed before anything static. We animate logos and make promo videos and animation for websites and ads, so your brand is remembered from the first seconds.',
+    primaryLabel: 'Fill in the brief',
+    included: [
+      { title: 'Logo animation', text: 'A short sign-off clip for videos, the website and presentations.' },
+      { title: 'Promo and ad videos', text: 'From script to finished video for the platforms you need.' },
+      { title: 'Social media animation', text: 'Posts, stories and templates that are easy to update.' },
+      { title: 'Website and app animation', text: 'Micro-interactions and transitions.' },
+      { title: 'Playable ads', text: 'Interactive ads for mobile apps and games.' },
+      { title: 'Generative visuals', text: 'Videos made with generative tools, as in the ZAZ 968 and Heart of Ukraine cases.' },
+    ],
+    scenarios: [
+      { title: 'Product launch', text: 'A video that explains what it is and why it matters in 15–30 seconds.' },
+      { title: 'Social media content', text: 'Animated templates that keep your feed lively and recognisable.' },
+      { title: 'In-app advertising', text: 'Playable ads that let people try the product before installing it.' },
+      { title: 'A campaign with character', text: 'Unconventional visuals that set the brand apart from look-alike ads.' },
+    ],
+    steps: [
+      { title: 'Brief', time: '1–2 days', text: 'Goal, platforms, length.' },
+      { title: 'Script and storyboard', time: '3–5 days', text: 'What happens and in what order.' },
+      { title: 'Style frames', time: '3–5 days', text: 'Key frames in the final style.' },
+      { title: 'Animation', time: '1–3 weeks', text: 'We put the video together.' },
+      { title: 'Sound and adaptations', time: '2–3 days', text: 'Music and formats for each platform.' },
+    ],
+    stepsTotal: 'From 2 weeks in total.',
+    faq: [
+      { q: 'How long are your videos?', a: 'From a few-second logo animation to a promo video of a minute or more. For social media ads we recommend 15–30 seconds, so people watch to the end.' },
+      { q: 'Do you do sound and voice-over?', a: 'We select music and sound effects.' },
+      { q: 'What are playable ads?', a: 'Interactive mini-ads in which people can briefly try a game or app right inside the ad. They drive more engagement than a regular video.' },
+      { q: 'Can you animate a logo you didn’t design?', a: 'Yes. We will need the vector logo file and, if you have one, the brand book, so the animation matches your style.' },
+      { q: 'What affects the price?', a: 'Length, animation complexity, 2D or 3D, the number of formats and sound. After the brief we send an estimate.' },
+    ],
+    ctaLabels: ['Fill in the video brief', 'Playable ad brief'],
+  },
+}
+
+/** Послуга з текстами потрібної мови (UA — як є, EN — з EN-словника вище). */
+export function localizeService(s: Service, locale: 'uk' | 'en'): Service {
+  if (locale !== 'en') return s
+  const e = EN[s.slug]
+  return {
+    ...s,
+    short: e.short,
+    hubText: e.hubText,
+    lead: e.lead,
+    primary: { ...s.primary, label: e.primaryLabel },
+    included: e.included,
+    scenarios: e.scenarios,
+    steps: e.steps,
+    stepsTotal: e.stepsTotal,
+    faq: e.faq,
+    cta: s.cta.map((c, i) => ({ ...c, label: e.ctaLabels[i] ?? c.label })),
+  }
+}
+
+const HUB_EN = {
+  lead: 'From strategy to website and animation. We make your brand whole: one idea and one language on every touchpoint. Pick a service or tell us about your task, and we will suggest where to start.',
+  stats: ['years in the market', 'projects delivered', 'brands worldwide', 'client countries'],
+  scenarios: [
+    { title: 'Starting a business', text: 'You need everything from scratch: a name, logo and website. We build the brand as one system, so you won’t have to redo it in six months.' },
+    { title: 'The brand has grown, its image hasn’t', text: 'The logo and website are from day one and no longer match the company. We update them and keep what customers recognise.' },
+    { title: 'Entering a new market', text: 'We check how your name and style come across in another country and adapt the brand for the new audience.' },
+    { title: 'You need an ongoing partner', text: 'We take on design for ads, social media and the website, so everything looks consistent.' },
+  ] as Card[],
+  steps: [
+    { title: 'Brief and introduction', time: '1–2 days', text: 'We learn about your business, goals and constraints.' },
+    { title: 'Research', time: '3–5 days', text: 'Market, competitors, audience. We form hypotheses.' },
+    { title: 'Concept', time: '1–2 weeks', text: 'We show the direction and explain why we chose it.' },
+    { title: 'Development', time: 'from 2 weeks', text: 'We work the chosen solution out in detail.' },
+    { title: 'Handover and support', text: 'We hand over files and guidelines and help with the launch.' },
+  ] as Step[],
+  faq: [
+    { q: 'Do you work with clients from other cities and countries?', a: 'Yes. Our office is in Odesa, but we work remotely with clients from 15 countries. Meetings are online, and all materials and approvals live in shared documents.' },
+    { q: 'How much do your services cost?', a: 'The price depends on the scope: the number of applications, pages, concepts and the timeline. After the brief we send an estimate with the list of work and timelines, so you can see what you are paying for.' },
+    { q: 'What do you need from us to start?', a: 'A completed brief, a contact person who makes decisions, and any materials you already have: logo, copy, examples you like. We will clarify the rest at the first meeting.' },
+  ] as Faq[],
+  briefs: ['Logobook', 'Brand book', 'Website', 'Landing page', 'Video', 'Banners', 'Playable'],
+}
+
+/** Загальна сторінка /services у потрібній мові. */
+export function localizeHub(locale: 'uk' | 'en') {
+  if (locale !== 'en') return HUB
+  return {
+    ...HUB,
+    lead: HUB_EN.lead,
+    stats: HUB.stats.map((s, i) => ({ ...s, label: HUB_EN.stats[i] })),
+    scenarios: HUB_EN.scenarios,
+    steps: HUB_EN.steps,
+    faq: HUB_EN.faq,
+    briefs: HUB.briefs.map((b, i) => ({ ...b, label: HUB_EN.briefs[i] })),
+  }
+}

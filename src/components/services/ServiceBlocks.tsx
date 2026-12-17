@@ -13,7 +13,7 @@ import { catsLine } from '../portfolio/i18n'
 import type { Locale } from '../../lib/locale'
 import type { Card, Faq, Link, Step } from '../../data/services'
 
-// Підписи інтерфейсу. Тексти самих послуг поки лише українською (див. data/services.ts).
+// Підписи інтерфейсу. Тексти послуг — у data/services.ts (uk + EN-словник).
 export const UI = {
   uk: {
     home: 'Головна',
@@ -125,6 +125,7 @@ export function Hero({
                 key={b.href}
                 className={i === 0 ? 'about-btn about-btn--yellow' : 'about-btn'}
                 href={href(b.href, locale)}
+                data-magnetic="0.2"
               >
                 {b.label}
               </a>
@@ -175,40 +176,6 @@ export function Included({ items, locale }: { items: Card[]; locale: Locale }) {
             </article>
           ))}
         </div>
-      </div>
-    </section>
-  )
-}
-
-/** Картки-посилання на сторінки послуг (загальна сторінка). */
-export function ServiceLinks({
-  items,
-  locale,
-  kicker,
-  title,
-}: {
-  items: { title: string; text: string; href: string }[]
-  locale: Locale
-  kicker: string
-  title: string
-}) {
-  return (
-    <section className="about-band sp-section">
-      <div className="about-inner">
-        <SectionHead kicker={kicker} title={title} />
-        <ul className="sp-links">
-          {items.map((s) => (
-            <li key={s.href}>
-              <a className="sp-link-card" href={localeHref(s.href, locale)}>
-                <h3 className="sp-link-title">{s.title}</h3>
-                <p className="sp-link-text">{s.text}</p>
-                <span className="sp-link-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   )
@@ -271,7 +238,7 @@ export function Cases({ ids, filter, locale }: { ids: string[]; filter?: string;
       <div className="about-inner">
         <div className="sp-head-row">
           <SectionHead kicker={UI[locale].cases} title={UI[locale].casesTitle} />
-          <a className="about-btn sp-all" href={localeHref(all, locale)}>
+          <a className="about-btn sp-all" href={localeHref(all, locale)} data-magnetic="0.2">
             {UI[locale].allCases}
           </a>
         </div>
@@ -298,14 +265,18 @@ export function Cases({ ids, filter, locale }: { ids: string[]; filter?: string;
 
 type Review = { name: string; role: string; rate: string; text: string }
 
+const NAME_ALIASES: Record<string, string[]> = { Віген: ['Vihen'] }
+
 /** Відгуки з CMS (home-testimonials) за іменами. Нема збігів → блок не рендеримо. */
 export async function Reviews({ names, locale }: { names: string[]; locale: Locale }) {
   if (!names.length) return null
   const payload = await getPayload({ config })
   const d = (await payload.findGlobal({ slug: 'home-testimonials', locale })) as { reviews?: Partial<Review>[] }
   const all = (d.reviews ?? []).filter((r): r is Review => Boolean(r?.name && r?.text))
+  // Ім'я автора в EN-версії CMS може бути транслітероване (Віген → Vihen).
   const picked = names
-    .map((n) => all.find((r) => r.name.trim().toLowerCase() === n.toLowerCase()))
+    .map((n) => [n, ...(NAME_ALIASES[n] ?? [])].map((x) => x.toLowerCase()))
+    .map((keys) => all.find((r) => keys.includes(r.name.trim().toLowerCase())))
     .filter((r): r is Review => Boolean(r))
   if (!picked.length) return null
   return (
@@ -405,6 +376,7 @@ export function Cta({
                   key={b.href}
                   className={i === 0 ? 'about-btn about-btn--yellow' : 'about-btn'}
                   href={href(b.href, locale)}
+                  data-magnetic="0.2"
                 >
                   {b.label}
                 </a>
@@ -415,7 +387,7 @@ export function Cta({
             <ul className="sp-chips">
               {chips.map((c) => (
                 <li key={c.href}>
-                  <a className="sp-chip" href={localeHref(c.href, locale)}>
+                  <a className="sp-chip" href={localeHref(c.href, locale)} data-magnetic="0.2">
                     {c.label}
                   </a>
                 </li>

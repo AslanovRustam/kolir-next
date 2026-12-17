@@ -41,9 +41,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({ url: ukUrl(path) }, { url: enUrl(path) })
   }
 
-  // Сторінки послуг — поки лише uk: EN-тексти не перекладені (noindex на /en).
+  // Сторінки послуг — в обох локалях.
   for (const path of ['/services', ...SERVICES.map((s) => `/services/${s.slug}`)]) {
-    entries.push({ url: ukUrl(path) })
+    entries.push({ url: ukUrl(path) }, { url: enUrl(path) })
   }
 
   // Кейси — лише в тих локалях, де кейс видимий (є картинки).

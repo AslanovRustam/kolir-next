@@ -4,7 +4,7 @@ import { localeFromParams, type Locale } from '../../../../../lib/locale'
 import { pageMeta } from '../../../../../lib/seo'
 import JsonLd from '../../../../../components/JsonLd'
 import { breadcrumbLd, serviceLd } from '../../../../../lib/jsonld'
-import { SERVICES, getService, type Service } from '../../../../../data/services'
+import { SERVICES, getService, localizeService, type Service } from '../../../../../data/services'
 import { CASES } from '../../../../../data/cases'
 import { CASE_COVERS } from '../../../../../data/caseCovers'
 import { allowedCaseIds } from '../../../../../lib/caseLocales'
@@ -39,15 +39,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const s = getService((await params).slug)
   if (!s) return {}
   const m = s.meta[locale]
-  const meta = pageMeta({
-    title: m.title,
-    description: m.description,
-    path: `/services/${s.slug}`,
-    locale,
-    // EN-тексти ще не перекладені → EN-версію не індексуємо і не оголошуємо в hreflang.
-    avail: { uk: true, en: false },
-  })
-  return locale === 'en' ? { ...meta, robots: { index: false, follow: true } } : meta
+  return pageMeta({ title: m.title, description: m.description, path: `/services/${s.slug}`, locale })
 }
 
 /** Обкладинка першого доступного кейса — візуал першого екрана. */
@@ -62,15 +54,16 @@ function heroVisual(s: Service, locale: Locale) {
 
 export default async function ServicePage({ params }: { params: Params }) {
   const locale = await localeFromParams(params)
-  const s = getService((await params).slug)
-  if (!s) notFound()
+  const found = getService((await params).slug)
+  if (!found) notFound()
+  const s = localizeService(found, locale)
   const ui = UI[locale]
   const m = s.meta[locale]
   const path = `/services/${s.slug}`
 
   const others = SERVICES.filter((o) => o.slug !== s.slug).map((o) => ({
     name: o.meta[locale].name,
-    short: o.short,
+    short: localizeService(o, locale).short,
     href: `/services/${o.slug}`,
   }))
 
