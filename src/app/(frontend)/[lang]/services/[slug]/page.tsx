@@ -1,14 +1,10 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { localeFromParams, type Locale } from '../../../../../lib/locale'
+import { localeFromParams } from '../../../../../lib/locale'
 import { pageMeta } from '../../../../../lib/seo'
 import JsonLd from '../../../../../components/JsonLd'
 import { breadcrumbLd, serviceLd } from '../../../../../lib/jsonld'
-import { SERVICES, getService, localizeService, type Service } from '../../../../../data/services'
-import { CASES } from '../../../../../data/cases'
-import { CASE_COVERS } from '../../../../../data/caseCovers'
-import { allowedCaseIds } from '../../../../../lib/caseLocales'
-import { localizeCase } from '../../../../../lib/localizeCase'
+import { SERVICES, getService, localizeService } from '../../../../../data/services'
 import ContactServer from '../../../../../components/sections/ContactServer'
 import {
   UI,
@@ -42,16 +38,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return pageMeta({ title: m.title, description: m.description, path: `/services/${s.slug}`, locale })
 }
 
-/** Обкладинка першого доступного кейса — візуал першого екрана. */
-function heroVisual(s: Service, locale: Locale) {
-  const allowed = allowedCaseIds(locale)
-  const id = s.cases.find((c) => allowed.includes(c) && CASE_COVERS[c])
-  const work = id ? CASES.find((c) => c.id === id) : undefined
-  if (!id || !work) return null
-  const title = localizeCase(work, locale).title
-  return { src: CASE_COVERS[id], caption: locale === 'en' ? `Case: ${title}` : `Кейс: ${title}` }
-}
-
 export default async function ServicePage({ params }: { params: Params }) {
   const locale = await localeFromParams(params)
   const found = getService((await params).slug)
@@ -61,11 +47,6 @@ export default async function ServicePage({ params }: { params: Params }) {
   const m = s.meta[locale]
   const path = `/services/${s.slug}`
 
-  const others = SERVICES.filter((o) => o.slug !== s.slug).map((o) => ({
-    name: o.meta[locale].name,
-    short: localizeService(o, locale).short,
-    href: `/services/${o.slug}`,
-  }))
 
   return (
     <main className="kolir-page about-page sp-page">
@@ -90,11 +71,9 @@ export default async function ServicePage({ params }: { params: Params }) {
             ]}
           />
         }
-        kicker={ui.services}
         h1={m.h1}
         lead={s.lead}
         buttons={[s.primary, { label: ui.seeCases, href: s.cases.length ? '#cases' : '/portfolio' }]}
-        visual={heroVisual(s, locale)}
       />
 
       {/* 3. Що входить */}
@@ -103,7 +82,7 @@ export default async function ServicePage({ params }: { params: Params }) {
       <Scenarios items={s.scenarios} locale={locale} />
       {/* 5. Етапи */}
       <Steps items={s.steps} total={s.stepsTotal} locale={locale} />
-      {/* 6. Кейси (якір для кнопки «Дивитися кейси») */}
+      {/* 6. Портфоліо (якір для кнопки «Дивитися портфоліо») */}
       <div id="cases">
         <Cases ids={s.cases} filter={s.casesFilter} locale={locale} />
       </div>
@@ -112,7 +91,7 @@ export default async function ServicePage({ params }: { params: Params }) {
       {/* 9. FAQ */}
       <FaqList items={s.faq} locale={locale} />
       {/* 10. Інші послуги */}
-      <OtherServices items={others} locale={locale} />
+      <OtherServices current={s.slug} locale={locale} />
       {/* 11. Заклик до дії + контакти з головної (#contact) */}
       <Cta title={ui.ctaTitle} text={ui.ctaText} buttons={s.cta} locale={locale} />
       <div className="shell sp-contact">

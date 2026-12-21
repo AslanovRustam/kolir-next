@@ -11,29 +11,26 @@ import { allowedCaseIds } from '../../lib/caseLocales'
 import { localeHref } from '../../lib/localeHref'
 import { catsLine } from '../portfolio/i18n'
 import type { Locale } from '../../lib/locale'
-import type { Card, Faq, Link, Step } from '../../data/services'
+import { SERVICES, localizeService, type Card, type Faq, type Link, type ServiceSlug, type Step } from '../../data/services'
+import Services from '../sections/Services'
 
 // Підписи інтерфейсу. Тексти послуг — у data/services.ts (uk + EN-словник).
+// Без «кейсів»/«FAQ» в UA (англіцизми — правка клієнта): «портфоліо», «Часті запитання».
 export const UI = {
   uk: {
     home: 'Головна',
     services: 'Послуги',
-    included: 'Що входить',
     includedTitle: 'Що ви отримуєте',
-    scenarios: 'Задачі',
     scenariosTitle: 'Які задачі вирішуємо',
-    steps: 'Процес',
     stepsTitle: 'Етапи роботи',
-    cases: 'Кейси',
     casesTitle: 'Роботи з портфоліо',
-    allCases: 'Усі кейси',
-    reviews: 'Відгуки',
-    reviewsTitle: 'Що кажуть клієнти',
-    faq: 'FAQ',
+    casesCta: 'Хочете переглянути всі приклади робіт?',
+    toPortfolio: 'До портфоліо',
+    reviewsTitle: 'Відгуки',
+    reviewsSub: 'Ми цінуємо чіткість, комунікацію та довгострокову співпрацю — і наші клієнти це відзначають.',
     faqTitle: 'Часті запитання',
-    other: 'Інші послуги',
     otherTitle: 'Що ще ми робимо',
-    seeCases: 'Дивитися кейси',
+    seeCases: 'Дивитися портфоліо',
     ctaTitle: 'Розкажіть, що задумали',
     ctaText: 'Заповніть бриф або напишіть нам. Подивимось на задачу і запропонуємо, з чого почати.',
     breadcrumbs: 'Навігаційний ланцюжок',
@@ -41,22 +38,17 @@ export const UI = {
   en: {
     home: 'Home',
     services: 'Services',
-    included: 'What’s included',
     includedTitle: 'What you get',
-    scenarios: 'Tasks',
     scenariosTitle: 'What we help with',
-    steps: 'Process',
     stepsTitle: 'How we work',
-    cases: 'Cases',
     casesTitle: 'From the portfolio',
-    allCases: 'All cases',
-    reviews: 'Reviews',
-    reviewsTitle: 'What clients say',
-    faq: 'FAQ',
+    casesCta: 'Want to see all our work?',
+    toPortfolio: 'To portfolio',
+    reviewsTitle: 'Reviews',
+    reviewsSub: 'We value clarity, communication and long-term partnership — and our clients notice it.',
     faqTitle: 'Frequently asked questions',
-    other: 'Other services',
     otherTitle: 'What else we do',
-    seeCases: 'See case studies',
+    seeCases: 'See our work',
     ctaTitle: 'Tell us what you have in mind',
     ctaText: 'Fill in a brief or write to us. We’ll look at the task and suggest where to start.',
     breadcrumbs: 'Breadcrumbs',
@@ -84,39 +76,35 @@ export function Breadcrumbs({ items, locale }: { items: { name: string; path?: s
   )
 }
 
-export function SectionHead({ kicker, title }: { kicker: string; title: string }) {
+/** Заголовок секції — по центру, без пілюлі-кікера (як «Що ми робимо» на головній). */
+export function SectionHead({ title, sub }: { title: string; sub?: string }) {
   return (
-    <div className="about-section-head">
-      <span className="about-pill">{kicker}</span>
+    <div className="sp-head">
       <h2 className="about-section-title">{title}</h2>
+      {sub ? <p className="sp-head-sub">{sub}</p> : null}
     </div>
   )
 }
 
 export function Hero({
   crumbs,
-  kicker,
   h1,
   lead,
   buttons,
-  visual,
   locale,
 }: {
   crumbs: React.ReactNode
-  kicker: string
   h1: string
   lead: string
   buttons: Link[]
-  visual?: { src: string; caption: string } | null
   locale: Locale
 }) {
   return (
     <section className="about-band about-hero sp-hero">
       <span className="about-hero-swirl" aria-hidden="true" />
-      <div className="about-inner sp-hero-grid">
+      <div className="about-inner">
         <div className="sp-hero-copy">
           {crumbs}
-          <span className="about-pill">{kicker}</span>
           <h1 className="about-hero-title sp-hero-title">{h1}</h1>
           <p className="about-hero-lead">{lead}</p>
           <div className="sp-hero-cta">
@@ -132,32 +120,25 @@ export function Hero({
             ))}
           </div>
         </div>
-        {visual ? (
-          <figure className="sp-hero-visual">
-            {/* LCP-зображення: без lazy, фіксоване співвідношення (без зсуву верстки) */}
-            <img src={visual.src} alt={visual.caption} width={800} height={640} fetchPriority="high" />
-            <figcaption>{visual.caption}</figcaption>
-          </figure>
-        ) : null}
       </div>
     </section>
   )
 }
 
-export function Stats({ items }: { items: { num: string; label: string }[] }) {
+/** Колонок на десктопі — щоб не лишалось «хвоста» з однієї-двох плиток. */
+const cols = (n: number) => (n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : n === 5 ? 5 : 4)
+const colsStyle = (n: number) => ({ '--cols': cols(n) }) as React.CSSProperties
+
+/** Біла плитка (як «Що ви отримуєте»): номер — опційно, тег терміну — опційно. */
+function Tile({ num, title, text, time }: { num?: number; title: string; text: string; time?: string }) {
   return (
-    <section className="about-stats sp-stats">
-      <div className="about-band">
-        <div className="about-inner">
-          {items.map((s) => (
-            <div className="about-stat" key={s.label}>
-              <div className="about-stat-num">{s.num}</div>
-              <div className="about-stat-label">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <article className="about-card sp-tile">
+      <span className="about-card-swirl" aria-hidden="true" />
+      {num ? <span className="about-card-num">{String(num).padStart(2, '0')}</span> : null}
+      <h3 className="about-card-title">{title}</h3>
+      <p className="about-card-text">{text}</p>
+      {time ? <span className="sp-tile-time">{time}</span> : null}
+    </article>
   )
 }
 
@@ -165,15 +146,10 @@ export function Included({ items, locale }: { items: Card[]; locale: Locale }) {
   return (
     <section className="about-band sp-section">
       <div className="about-inner">
-        <SectionHead kicker={UI[locale].included} title={UI[locale].includedTitle} />
-        <div className="sp-included">
+        <SectionHead title={UI[locale].includedTitle} />
+        <div className="sp-tiles" style={colsStyle(items.length)}>
           {items.map((c, i) => (
-            <article className="about-card sp-included-card" key={c.title}>
-              <span className="about-card-swirl" aria-hidden="true" />
-              <span className="about-card-num">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="about-card-title">{c.title}</h3>
-              <p className="about-card-text">{c.text}</p>
-            </article>
+            <Tile key={c.title} num={i + 1} title={c.title} text={c.text} />
           ))}
         </div>
       </div>
@@ -185,13 +161,10 @@ export function Scenarios({ items, locale }: { items: Card[]; locale: Locale }) 
   return (
     <section className="about-band sp-section">
       <div className="about-inner">
-        <SectionHead kicker={UI[locale].scenarios} title={UI[locale].scenariosTitle} />
-        <div className="sp-scenarios">
+        <SectionHead title={UI[locale].scenariosTitle} />
+        <div className="sp-tiles" style={colsStyle(items.length)}>
           {items.map((c) => (
-            <article className="sp-scenario" key={c.title}>
-              <h3 className="sp-scenario-title">{c.title}</h3>
-              <p className="sp-scenario-text">{c.text}</p>
-            </article>
+            <Tile key={c.title} title={c.title} text={c.text} />
           ))}
         </div>
       </div>
@@ -203,18 +176,11 @@ export function Steps({ items, total, locale }: { items: Step[]; total?: string;
   return (
     <section className="about-band sp-section">
       <div className="about-inner">
-        <SectionHead kicker={UI[locale].steps} title={UI[locale].stepsTitle} />
-        <ol className="sp-steps">
+        <SectionHead title={UI[locale].stepsTitle} />
+        <ol className="sp-tiles sp-steps" style={colsStyle(items.length)}>
           {items.map((s, i) => (
-            <li className="sp-step" key={s.title}>
-              <span className="sp-step-num" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <div className="sp-step-body">
-                <h3 className="sp-step-title">{s.title}</h3>
-                <p className="sp-step-text">{s.text}</p>
-              </div>
-              {s.time ? <span className="sp-step-time">{s.time}</span> : null}
+            <li key={s.title}>
+              <Tile num={i + 1} title={s.title} text={s.text} time={s.time} />
             </li>
           ))}
         </ol>
@@ -236,12 +202,7 @@ export function Cases({ ids, filter, locale }: { ids: string[]; filter?: string;
   return (
     <section className="about-band sp-section">
       <div className="about-inner">
-        <div className="sp-head-row">
-          <SectionHead kicker={UI[locale].cases} title={UI[locale].casesTitle} />
-          <a className="about-btn sp-all" href={localeHref(all, locale)} data-magnetic="0.2">
-            {UI[locale].allCases}
-          </a>
-        </div>
+        <SectionHead title={UI[locale].casesTitle} />
         <ul className="sp-cases">
           {works.map((w) => (
             <li key={w.id}>
@@ -258,6 +219,13 @@ export function Cases({ ids, filter, locale }: { ids: string[]; filter?: string;
             </li>
           ))}
         </ul>
+        {/* Заклик під сіткою — як на головній («Хочете переглянути всі приклади робіт?») */}
+        <div className="sp-cases-cta">
+          <span className="sp-cases-cta-text">{UI[locale].casesCta}</span>
+          <a className="about-btn about-btn--yellow" href={localeHref(all, locale)} data-magnetic="0.2">
+            {UI[locale].toPortfolio}
+          </a>
+        </div>
       </div>
     </section>
   )
@@ -267,7 +235,8 @@ type Review = { name: string; role: string; rate: string; text: string }
 
 const NAME_ALIASES: Record<string, string[]> = { Віген: ['Vihen'] }
 
-/** Відгуки з CMS (home-testimonials) за іменами. Нема збігів → блок не рендеримо. */
+/** Відгуки з CMS (home-testimonials) за іменами. Нема збігів → блок не рендеримо.
+    Картка — та сама темна .t-card, що на головній (ім'я, роль, зірка з оцінкою). */
 export async function Reviews({ names, locale }: { names: string[]; locale: Locale }) {
   if (!names.length) return null
   const payload = await getPayload({ config })
@@ -282,17 +251,23 @@ export async function Reviews({ names, locale }: { names: string[]; locale: Loca
   return (
     <section className="about-band sp-section">
       <div className="about-inner">
-        <SectionHead kicker={UI[locale].reviews} title={UI[locale].reviewsTitle} />
+        <SectionHead title={UI[locale].reviewsTitle} sub={UI[locale].reviewsSub} />
         <div className={`sp-reviews${picked.length === 1 ? ' sp-reviews--one' : ''}`}>
           {picked.map((r) => (
-            <figure className="sp-review" key={r.name}>
-              <blockquote className="sp-review-text">{r.text}</blockquote>
-              <figcaption className="sp-review-who">
-                <span className="sp-review-name">{r.name}</span>
-                <span className="sp-review-role">{r.role}</span>
-                {r.rate ? <span className="sp-review-rate">{r.rate}</span> : null}
-              </figcaption>
-            </figure>
+            <article className="t-card sp-review" key={r.name}>
+              <div className="t-card-top">
+                <div className="t-meta">
+                  <div className="t-name">{r.name}</div>
+                  <div className="t-role">{r.role}</div>
+                </div>
+                {r.rate ? (
+                  <div className="t-rate">
+                    <span>{r.rate}</span>
+                  </div>
+                ) : null}
+              </div>
+              <p className="t-text">{r.text}</p>
+            </article>
           ))}
         </div>
       </div>
@@ -303,8 +278,8 @@ export async function Reviews({ names, locale }: { names: string[]; locale: Loca
 export function FaqList({ items, locale }: { items: Faq[]; locale: Locale }) {
   return (
     <section className="about-band sp-section">
-      <div className="about-inner sp-faq-grid">
-        <SectionHead kicker={UI[locale].faq} title={UI[locale].faqTitle} />
+      <div className="about-inner">
+        <SectionHead title={UI[locale].faqTitle} />
         <div className="sp-faq">
           {items.map((f) => (
             <details className="sp-faq-item" key={f.q}>
@@ -321,31 +296,26 @@ export function FaqList({ items, locale }: { items: Faq[]; locale: Locale }) {
   )
 }
 
-export function OtherServices({
-  items,
-  locale,
-}: {
-  items: { name: string; short: string; href: string }[]
-  locale: Locale
-}) {
+/** Інші послуги — та сама жовта плитка-«рейка», що на головній і на /services. */
+export function OtherServices({ current, locale }: { current: ServiceSlug; locale: Locale }) {
+  const others = SERVICES.filter((o) => o.slug !== current)
   return (
-    <section className="about-band sp-section">
-      <div className="about-inner">
-        <SectionHead kicker={UI[locale].other} title={UI[locale].otherTitle} />
-        <ul className="sp-other">
-          {items.map((s) => (
-            <li key={s.href}>
-              <a className="sp-other-card" href={localeHref(s.href, locale)}>
-                <span className="sp-other-name">{s.name}</span>
-                <span className="sp-other-text">{s.short}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <div className="shell sp-svc">
+      <Services
+        id="other-services"
+        content={{
+          title: UI[locale].otherTitle,
+          kicker: UI[locale].services,
+          cards: others.map((o) => ({ title: o.meta[locale].name, desc: localizeService(o, locale).hubText })),
+        }}
+        hrefs={others.map((o) => localeHref(`/services/${o.slug}`, locale))}
+      />
+    </div>
   )
 }
+
+const CHIP_ARROW =
+  'M1.25027 13.7507C0.559943 13.7507 8.25672e-06 13.1908 -3.26415e-05 12.5004L0.000398584 1.25034C0.00040735 0.56 0.559922 0.000485181 1.25027 0.000476415L12.5004 4.48312e-05C13.1907 8.52922e-05 13.7506 0.560021 13.7507 1.25034C13.7507 1.94067 13.1907 2.5006 12.5004 2.50064L4.2679 2.50021L12.7584 10.9908C13.2466 11.4789 13.2466 12.2704 12.7584 12.7585C12.2703 13.2467 11.4788 13.2467 10.9907 12.7585L2.50013 4.26798L2.50056 12.5004C2.50052 13.1908 1.9406 13.7507 1.25027 13.7507Z'
 
 export function Cta({
   title,
@@ -384,11 +354,15 @@ export function Cta({
             </div>
           ) : null}
           {chips?.length ? (
+            /* Брифи — залиті кнопки зі стрілкою (не «теги»): видно, що на них можна натиснути */
             <ul className="sp-chips">
               {chips.map((c) => (
                 <li key={c.href}>
                   <a className="sp-chip" href={localeHref(c.href, locale)} data-magnetic="0.2">
-                    {c.label}
+                    <span>{c.label}</span>
+                    <svg className="sp-chip-ico" width="12" height="12" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+                      <path d={CHIP_ARROW} fill="currentColor" transform="rotate(90 7 7)" />
+                    </svg>
                   </a>
                 </li>
               ))}

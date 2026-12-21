@@ -57,26 +57,31 @@ function Sphere3D({ idx }: { idx: number }) {
   const prevIdx = useRef(idx)
   const rafRef = useRef(0)
 
-  const loadSeq = useCallback(
-    (seq: number) =>
+  // Один кадр: перевикористовуємо вже створений Image (навіть якщо він ще вантажиться),
+  // щоб не дублювати запити між loadSeq і пріоритетним кадром з іконкою.
+  const ensureFrame = useCallback(
+    (seq: number, frame: number) =>
       new Promise<void>((resolve) => {
-        if (loaded.current.has(seq)) return resolve()
-        let done = 0
-        const bump = () => {
-          if (++done === SPHERE_FRAMES) {
-            loaded.current.add(seq)
-            resolve()
-          }
+        let img = imagesRef.current[seq][frame - 1]
+        if (!img) {
+          img = new Image()
+          img.src = sphereFrameSrc(seq, frame)
+          imagesRef.current[seq][frame - 1] = img
         }
-        for (let i = 0; i < SPHERE_FRAMES; i++) {
-          const img = new Image()
-          img.onload = bump
-          img.onerror = bump
-          img.src = sphereFrameSrc(seq, i + 1)
-          imagesRef.current[seq][i] = img
-        }
+        if (img.complete) return resolve()
+        img.addEventListener('load', () => resolve(), { once: true })
+        img.addEventListener('error', () => resolve(), { once: true })
       }),
     [],
+  )
+
+  const loadSeq = useCallback(
+    async (seq: number) => {
+      if (loaded.current.has(seq)) return
+      await Promise.all(Array.from({ length: SPHERE_FRAMES }, (_, i) => ensureFrame(seq, i + 1)))
+      loaded.current.add(seq)
+    },
+    [ensureFrame],
   )
 
   const draw = useCallback((seq: number, frame: number) => {
@@ -120,10 +125,22 @@ function Sphere3D({ idx }: { idx: number }) {
     if (from === to) return
 
     let cancelled = false
+    // попередній перекат зупиняємо одразу, а не коли довантажиться нова секвенція —
+    // інакше він домальовував іконку ПОПЕРЕДНЬОГО табу під новим підписом
+    if (rafRef.current) cancelAnimationFrame(rafRef.current)
+    rafRef.current = 0
     ;(async () => {
-      await loadSeq(to)
+      if (!loaded.current.has(to)) {
+        // Повільна мережа / швидкі кліки: секвенція ще не вся. Не чекаємо 48 кадрів —
+        // беремо пріоритетно кадр з іконкою і показуємо його без перекату; решта
+        // кадрів довантажується, наступні перемикання вже будуть з анімацією.
+        await ensureFrame(to, SPHERE_REST)
+        if (cancelled) return
+        draw(to, SPHERE_REST)
+        void loadSeq(to)
+        return
+      }
       if (cancelled) return
-      if (rafRef.current) cancelAnimationFrame(rafRef.current)
 
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       if (reduce) {
@@ -175,6 +192,8 @@ function Sphere3D({ idx }: { idx: number }) {
 
     return () => {
       cancelled = true
+      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+      rafRef.current = 0
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idx])

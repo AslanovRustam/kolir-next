@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Swiper from 'swiper'
 import type { SwiperOptions } from 'swiper/types'
 import 'swiper/css'
@@ -17,6 +17,9 @@ export type TestimonialsContent = {
 export default function Testimonials({ content: c }: { content: TestimonialsContent }) {
   const REVIEWS = c.reviews
   const elRef = useRef<HTMLDivElement>(null)
+  const swRef = useRef<Swiper | null>(null)
+  // індикатор позиції (крапки) для моб/планшетного слайдера — як у «Що ми робимо»
+  const [active, setActive] = useState(0)
 
   useEffect(() => {
     const el = elRef.current
@@ -35,12 +38,16 @@ export default function Testimonials({ content: c }: { content: TestimonialsCont
       grabCursor: true,
       autoplay: false,
       on: {
+        slideChange(this: Swiper) {
+          setActive(this.realIndex)
+        },
         resize(this: Swiper) {
           const nowMobile = isMobile()
           if (nowMobile !== lastMobile) {
             lastMobile = nowMobile
             if (sw) sw.destroy(true, true)
             sw = new Swiper(el, buildConfig())
+            swRef.current = sw
             return
           }
           this.update()
@@ -49,8 +56,10 @@ export default function Testimonials({ content: c }: { content: TestimonialsCont
     })
 
     sw = new Swiper(el, buildConfig())
+    swRef.current = sw
     return () => {
       if (sw) sw.destroy(true, true)
+      swRef.current = null
     }
   }, [])
 
@@ -111,6 +120,16 @@ export default function Testimonials({ content: c }: { content: TestimonialsCont
           </div>
 
           <img className="t-finger" src="/img/testimonials/phone-finger.webp" alt="" aria-hidden="true" />
+        </div>
+
+        <div className="t-dots" aria-hidden="true">
+          {REVIEWS.map((r, i) => (
+            <span
+              key={r.name}
+              className={i === active ? 'is-active' : undefined}
+              onClick={() => swRef.current?.slideToLoop(i)}
+            />
+          ))}
         </div>
       </div>
     </section>

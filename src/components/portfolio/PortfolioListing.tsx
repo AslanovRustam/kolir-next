@@ -122,7 +122,7 @@ export default function PortfolioListing({
               .
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-5 md:gap-y-12">
               {filtered.map((w, i) => (
                 <WorkCard key={w.id} work={w} index={i} locale={locale} />
               ))}

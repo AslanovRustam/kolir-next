@@ -402,3 +402,39 @@
   }
 }
 
+
+/* ─────────────────────────────────────────────────────────────────────────
+   «Що ми робимо» (головна, /services, сторінки послуг): назва послуги —
+   фірмовий Unbounded, як інші заголовки (правка клієнта 12.2026; раніше
+   навмисно лишали Stolzl — див. коментар вище). */
+.svc-title {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 600;
+}
+/* Мобайл: картки слайдера вже «відкриті» (жовті, з описом). Тап/ховер
+   (емуляція, планшети з мишею) перефарбовував фон у фіолетовий, а опис і
+   завиток лишались темними/жовтими → текст не читався. Фіксуємо жовтий стан. */
+@media (max-width: 767px) {
+  .svc:hover,
+  .svc.is-open {
+    background: var(--yellow);
+    box-shadow: none;
+  }
+  .svc:hover .svc-title,
+  .svc.is-open .svc-title {
+    color: var(--c-380279);
+    letter-spacing: 0;
+  }
+}
+
+/* Відгуки на головній: індикатор позиції слайдера (≤1199, де картки гортаються
+   свайпом) — ті самі крапки-риски, що в «Що ми робимо» (правка клієнта 12.2026). */
+.t-dots { display: none; }
+@media (max-width: 1199px) {
+  .t-dots { display: flex; justify-content: center; gap: .6rem; margin-top: 2.4rem; }
+  .t-dots span {
+    width: 2.4rem; height: .3rem; border-radius: 9rem; cursor: pointer;
+    background: rgba(255, 255, 255, .3); transition: width .2s ease, background .2s ease;
+  }
+  .t-dots span.is-active { width: 4.8rem; background: var(--yellow); }
+}

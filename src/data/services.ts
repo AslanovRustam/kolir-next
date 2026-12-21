@@ -352,25 +352,19 @@ export const HUB = {
       // Бренд уже в title → absoluteTitle (без суфікса «| Kolir»).
       title: 'Послуги брендингової агенції Kolir: позиціонування, айдентика, вебдизайн',
       description:
-        'Kolir створює позиціонування, айдентику, сайти й анімацію для брендів, що зростають. 250+ проєктів, 10+ років досвіду. Оберіть послугу і заповніть бриф.',
-      h1: 'Послуги брендингової агенції',
+        'Kolir створює позиціонування, айдентику, сайти й анімацію для брендів, що зростають. Оберіть послугу, подивіться кейси і заповніть бриф.',
+      h1: 'Чим ми можемо бути корисними',
       name: 'Послуги',
     },
     en: {
       title: 'Branding Agency Services: Positioning, Identity, Web Design | Kolir',
       description:
-        'Kolir builds positioning, visual identity, websites and motion for growing brands. 250+ projects, 10+ years of experience. Pick a service and fill in the brief.',
-      h1: 'Branding agency services',
+        'Kolir builds positioning, visual identity, websites and motion for growing brands. Pick a service, see our cases and fill in the brief.',
+      h1: 'What can we help you with',
       name: 'Services',
     },
   },
   lead: 'Від стратегії до сайту й анімації. Робимо бренд цілісним: одна ідея і одна мова на кожному носії. Оберіть послугу або розкажіть про задачу, а ми підкажемо, з чого почати.',
-  stats: [
-    { num: '10+', label: 'років на ринку' },
-    { num: '250+', label: 'реалізованих проєктів' },
-    { num: '80+', label: 'брендів по світу' },
-    { num: '15', label: 'країн-клієнтів' },
-  ],
   scenarios: [
     { title: 'Запускаєте бізнес', text: 'Потрібно все з нуля: назва, логотип, сайт. Збираємо бренд як одну систему, щоб не переробляти через пів року.' },
     { title: 'Бренд виріс, а образ ні', text: 'Логотип і сайт залишились зі старту і вже не відповідають рівню компанії. Оновлюємо, зберігаючи те, що впізнають клієнти.' },
@@ -387,7 +381,7 @@ export const HUB = {
   cases: ['vyriy', 'strichka', 'med-bat', 'mits', 'hc', 'citf'],
   reviews: ['Будь у Курсі'],
   faq: [
-    { q: 'Чи працюєте з клієнтами з інших міст і країн?', a: 'Так. Наш офіс в Одесі, але працюємо дистанційно з клієнтами з 15 країн. Зустрічі проводимо онлайн, а всі матеріали й погодження ведемо в спільних документах.' },
+    { q: 'Чи працюєте з клієнтами з інших міст і країн?', a: 'Так. Наш офіс в Одесі, але працюємо дистанційно з клієнтами з різних країн. Зустрічі проводимо онлайн, а всі матеріали й погодження ведемо в спільних документах.' },
     { q: 'Скільки коштують ваші послуги?', a: 'Ціна залежить від обсягу: кількості носіїв, сторінок, концепцій і термінів. Після брифу ми надсилаємо оцінку з переліком робіт і строками, щоб ви бачили, за що платите.' },
     { q: 'Що потрібно від нас для старту?', a: 'Заповнений бриф, контактна особа, яка ухвалює рішення, і матеріали, що вже є: логотип, тексти, приклади, які подобаються. Решту з’ясуємо на першій зустрічі.' },
   ] as Faq[],
@@ -629,7 +623,6 @@ export function localizeService(s: Service, locale: 'uk' | 'en'): Service {
 
 const HUB_EN = {
   lead: 'From strategy to website and animation. We make your brand whole: one idea and one language on every touchpoint. Pick a service or tell us about your task, and we will suggest where to start.',
-  stats: ['years in the market', 'projects delivered', 'brands worldwide', 'client countries'],
   scenarios: [
     { title: 'Starting a business', text: 'You need everything from scratch: a name, logo and website. We build the brand as one system, so you won’t have to redo it in six months.' },
     { title: 'The brand has grown, its image hasn’t', text: 'The logo and website are from day one and no longer match the company. We update them and keep what customers recognise.' },
@@ -644,7 +637,7 @@ const HUB_EN = {
     { title: 'Handover and support', text: 'We hand over files and guidelines and help with the launch.' },
   ] as Step[],
   faq: [
-    { q: 'Do you work with clients from other cities and countries?', a: 'Yes. Our office is in Odesa, but we work remotely with clients from 15 countries. Meetings are online, and all materials and approvals live in shared documents.' },
+    { q: 'Do you work with clients from other cities and countries?', a: 'Yes. Our office is in Odesa, but we work remotely with clients from different countries. Meetings are online, and all materials and approvals live in shared documents.' },
     { q: 'How much do your services cost?', a: 'The price depends on the scope: the number of applications, pages, concepts and the timeline. After the brief we send an estimate with the list of work and timelines, so you can see what you are paying for.' },
     { q: 'What do you need from us to start?', a: 'A completed brief, a contact person who makes decisions, and any materials you already have: logo, copy, examples you like. We will clarify the rest at the first meeting.' },
   ] as Faq[],
@@ -657,7 +650,6 @@ export function localizeHub(locale: 'uk' | 'en') {
   return {
     ...HUB,
     lead: HUB_EN.lead,
-    stats: HUB.stats.map((s, i) => ({ ...s, label: HUB_EN.stats[i] })),
     scenarios: HUB_EN.scenarios,
     steps: HUB_EN.steps,
     faq: HUB_EN.faq,

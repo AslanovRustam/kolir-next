@@ -11,7 +11,6 @@ import {
   UI,
   Breadcrumbs,
   Hero,
-  Stats,
   Scenarios,
   Steps,
   Cases,
@@ -43,7 +42,6 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
       <Hero
         locale={locale}
         crumbs={<Breadcrumbs locale={locale} items={[{ name: ui.home, path: '' }, { name: ui.services }]} />}
-        kicker={ui.services}
         h1={m.h1}
         lead={hub.lead}
         buttons={[
@@ -51,7 +49,6 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
           { label: ui.seeCases, href: '/portfolio' },
         ]}
       />
-      <Stats items={hub.stats} />
 
       {/* 3. Послуги — та сама жовта плитка, що на головній (ховер, стрілка, опис),
           кожна картка веде на свою сторінку */}
