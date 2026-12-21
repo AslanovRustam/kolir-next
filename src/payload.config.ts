@@ -52,6 +52,10 @@ export default buildConfig({
     ? nodemailerAdapter({
         defaultFromAddress: process.env.MAIL_FROM || 'noreply@kolir.agency',
         defaultFromName: 'Kolir',
+        // Без перевірки SMTP на старті: адаптер чекає transport.verify() під час
+        // ініціалізації Payload, а таймаут nodemailer — 2 хв. Коли поштовий сервер
+        // не відповідає, кожна статична сторінка висить > 60 с і білд падає.
+        skipVerify: true,
         transportOptions: {
           host: process.env.SMTP_HOST,
           port: Number(process.env.SMTP_PORT || 465),
@@ -61,6 +65,10 @@ export default buildConfig({
             user: process.env.SMTP_USER,
             pass: process.env.SMTP_PASS,
           },
+          // швидка відмова замість 2-хвилинного зависання відправки форми
+          connectionTimeout: 10_000,
+          greetingTimeout: 10_000,
+          socketTimeout: 20_000,
         },
       })
     : undefined,
