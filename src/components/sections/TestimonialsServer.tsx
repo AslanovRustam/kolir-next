@@ -20,7 +20,20 @@ const FALLBACK: TestimonialsContent = {
   ],
 }
 
-export default async function TestimonialsServer() {
+// Ім'я автора в EN-версії CMS може бути транслітероване (Віген → Vihen).
+const NAME_ALIASES: Record<string, string[]> = { Віген: ['Vihen'] }
+
+/** Ставить відгуки з іменами `first` на початок (сторінки послуг: спершу відгуки
+    саме про цю послугу), решта — у порядку CMS. */
+function orderFirst(reviews: Review[], first: string[]): Review[] {
+  const head = first
+    .map((n) => [n, ...(NAME_ALIASES[n] ?? [])].map((x) => x.toLowerCase()))
+    .map((keys) => reviews.find((r) => keys.includes(r.name.trim().toLowerCase())))
+    .filter((r): r is Review => Boolean(r))
+  return [...head, ...reviews.filter((r) => !head.includes(r))]
+}
+
+export default async function TestimonialsServer({ first = [] }: { first?: string[] } = {}) {
   const locale = await getLocale()
   const payload = await getPayload({ config })
   const d = (await payload.findGlobal({ slug: 'home-testimonials', locale })) as Partial<TestimonialsContent>
@@ -43,7 +56,7 @@ export default async function TestimonialsServer() {
     titlePre: str(d.titlePre, FALLBACK.titlePre),
     titleAccent: str(d.titleAccent, FALLBACK.titleAccent),
     subtitle: str(d.subtitle, FALLBACK.subtitle),
-    reviews,
+    reviews: first.length ? orderFirst(reviews, first) : reviews,
   }
 
   return <Testimonials content={content} />

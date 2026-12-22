@@ -70,7 +70,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
       {/* 6. Кейси різних послуг */}
       <Cases ids={HUB.cases} locale={locale} />
       {/* 8. Відгук */}
-      <Reviews names={HUB.reviews} locale={locale} />
+      <Reviews names={HUB.reviews} />
       {/* 9. FAQ */}
       <FaqList items={hub.faq} locale={locale} />
       {/* 11. Заклик до дії: усі 7 брифів */}

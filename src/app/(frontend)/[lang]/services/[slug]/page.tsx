@@ -87,7 +87,7 @@ export default async function ServicePage({ params }: { params: Params }) {
         <Cases ids={s.cases} filter={s.casesFilter} locale={locale} />
       </div>
       {/* 7. Ціни і терміни — приховано за рішенням клієнта. 8. Відгуки */}
-      <Reviews names={s.reviews} locale={locale} />
+      <Reviews names={s.reviews} />
       {/* 9. FAQ */}
       <FaqList items={s.faq} locale={locale} />
       {/* 10. Інші послуги */}

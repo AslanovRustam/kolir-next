@@ -2,8 +2,6 @@
 // увесь текст — у HTML (SEO, скрінрідери), FAQ — нативні <details>.
 // Візуальна мова — як у /about (about.css): смуги, пілюлі, кнопки, закорючки;
 // нові елементи — у site-css/services.css (префікс sp-).
-import { getPayload } from 'payload'
-import config from '../../payload.config'
 import { CASES } from '../../data/cases'
 import { CASE_COVERS } from '../../data/caseCovers'
 import { localizeCase } from '../../lib/localizeCase'
@@ -13,6 +11,7 @@ import { catsLine } from '../portfolio/i18n'
 import type { Locale } from '../../lib/locale'
 import { SERVICES, localizeService, type Card, type Faq, type Link, type ServiceSlug, type Step } from '../../data/services'
 import Services from '../sections/Services'
+import TestimonialsServer from '../sections/TestimonialsServer'
 
 // Підписи інтерфейсу. Тексти послуг — у data/services.ts (uk + EN-словник).
 // Без «кейсів»/«FAQ» в UA (англіцизми — правка клієнта): «портфоліо», «Часті запитання».
@@ -26,8 +25,6 @@ export const UI = {
     casesTitle: 'Роботи з портфоліо',
     casesCta: 'Хочете переглянути всі приклади робіт?',
     toPortfolio: 'До портфоліо',
-    reviewsTitle: 'Відгуки',
-    reviewsSub: 'Ми цінуємо чіткість, комунікацію та довгострокову співпрацю — і наші клієнти це відзначають.',
     faqTitle: 'Часті запитання',
     otherTitle: 'Що ще ми робимо',
     seeCases: 'Дивитися портфоліо',
@@ -44,8 +41,6 @@ export const UI = {
     casesTitle: 'From the portfolio',
     casesCta: 'Want to see all our work?',
     toPortfolio: 'To portfolio',
-    reviewsTitle: 'Reviews',
-    reviewsSub: 'We value clarity, communication and long-term partnership — and our clients notice it.',
     faqTitle: 'Frequently asked questions',
     otherTitle: 'What else we do',
     seeCases: 'See our work',
@@ -231,47 +226,14 @@ export function Cases({ ids, filter, locale }: { ids: string[]; filter?: string;
   )
 }
 
-type Review = { name: string; role: string; rate: string; text: string }
-
-const NAME_ALIASES: Record<string, string[]> = { Віген: ['Vihen'] }
-
-/** Відгуки з CMS (home-testimonials) за іменами. Нема збігів → блок не рендеримо.
-    Картка — та сама темна .t-card, що на головній (ім'я, роль, зірка з оцінкою). */
-export async function Reviews({ names, locale }: { names: string[]; locale: Locale }) {
-  if (!names.length) return null
-  const payload = await getPayload({ config })
-  const d = (await payload.findGlobal({ slug: 'home-testimonials', locale })) as { reviews?: Partial<Review>[] }
-  const all = (d.reviews ?? []).filter((r): r is Review => Boolean(r?.name && r?.text))
-  // Ім'я автора в EN-версії CMS може бути транслітероване (Віген → Vihen).
-  const picked = names
-    .map((n) => [n, ...(NAME_ALIASES[n] ?? [])].map((x) => x.toLowerCase()))
-    .map((keys) => all.find((r) => keys.includes(r.name.trim().toLowerCase())))
-    .filter((r): r is Review => Boolean(r))
-  if (!picked.length) return null
+/** Відгуки — та сама секція, що на головній (заголовок, телефон, слайдер,
+    крапки), з усіма відгуками CMS; `names` — відгуки саме про цю послугу,
+    вони йдуть першими. */
+export function Reviews({ names }: { names: string[] }) {
   return (
-    <section className="about-band sp-section">
-      <div className="about-inner">
-        <SectionHead title={UI[locale].reviewsTitle} sub={UI[locale].reviewsSub} />
-        <div className={`sp-reviews${picked.length === 1 ? ' sp-reviews--one' : ''}`}>
-          {picked.map((r) => (
-            <article className="t-card sp-review" key={r.name}>
-              <div className="t-card-top">
-                <div className="t-meta">
-                  <div className="t-name">{r.name}</div>
-                  <div className="t-role">{r.role}</div>
-                </div>
-                {r.rate ? (
-                  <div className="t-rate">
-                    <span>{r.rate}</span>
-                  </div>
-                ) : null}
-              </div>
-              <p className="t-text">{r.text}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
+    <div className="shell sp-svc sp-testi">
+      <TestimonialsServer first={names} />
+    </div>
   )
 }
 

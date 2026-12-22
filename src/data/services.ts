@@ -4,8 +4,9 @@
 // (localizeService / localizeHub).
 //
 // Блок 7 (ціни і терміни) на всіх сторінках приховано за рішенням клієнта.
-// Блок 8 (відгук) — лише де є відгук саме про цю послугу; ім'я шукаємо серед
-// відгуків CMS (global home-testimonials), тексти не дублюємо.
+// Блок 8 (відгуки) — усі відгуки CMS (global home-testimonials) на кожній
+// сторінці; `reviews` — імена відгуків саме про цю послугу, вони йдуть першими.
+// Тексти не дублюємо.
 
 export type ServiceSlug = 'positioning' | 'identity' | 'graphic-design' | 'web-design' | 'motion-design'
 

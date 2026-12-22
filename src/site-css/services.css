@@ -87,20 +87,6 @@
 }
 .sp-cases-cta-text { font-family: "Unbounded", sans-serif; font-weight: 500; font-size: 2rem; color: var(--c-white); }
 
-/* ── Відгуки: темна .t-card з головної ─────────────────────────────────── */
-.sp-reviews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem; }
-.sp-reviews--one { grid-template-columns: minmax(0, 56rem); justify-content: center; }
-.sp-reviews .t-card { height: auto; padding: 3rem; }
-.sp-reviews .t-card-top { gap: 1.8rem; margin-bottom: 2.4rem; }
-.sp-reviews .t-name { font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 1.65rem; line-height: 2.1rem; }
-.sp-reviews .t-role { margin-top: .7rem; font-family: "stolzl", sans-serif; font-weight: 400; font-size: 1.2rem; opacity: .4; }
-.sp-reviews .t-rate {
-  width: 3.6rem; height: 3.6rem;
-  background: url("/img/testimonials/star.svg") center / contain no-repeat;
-  font-family: "stolzl", sans-serif; font-weight: 400; font-size: 1.05rem;
-}
-.sp-reviews .t-text { font-family: "stolzl", sans-serif; font-weight: 400; font-size: 1.5rem; line-height: 1.65; }
-
 /* ── Часті запитання ───────────────────────────────────────────────────── */
 .sp-faq { max-width: 100rem; margin: 0 auto; }
 .sp-faq-item { border-top: .1rem solid rgba(255,255,255,.14); }
@@ -166,6 +152,9 @@
    тут ритм задає .sp-svc, як у решти секцій */
 .sp-page .sp-svc .services { margin-top: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
 .sp-page .sp-svc .services-dots { margin-bottom: 0; }
+/* відгуки — секція з головної: ритм задає .sp-svc; власні поля мінімальні, але
+   не нульові — .testimonials має overflow:hidden і обрізав би край телефона */
+.sp-page .sp-testi .testimonials { padding-top: 1rem; padding-bottom: 4rem; }
 
 /* ── Фокус з клавіатури ────────────────────────────────────────────────── */
 .sp-page a:focus-visible,
@@ -183,8 +172,6 @@
   .sp-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sp-hero-title { font-size: 4.2rem; }
-  .sp-reviews { grid-template-columns: 1fr; }
-  .sp-reviews--one { grid-template-columns: minmax(0, 56rem); }
 }
 
 /* ── Мобайл ≤767 ───────────────────────────────────────────────────────── */
@@ -218,8 +205,6 @@
   .sp-cases-cta { flex-direction: column; text-align: center; gap: 2rem; margin-top: 3.2rem; }
   .sp-cases-cta-text { font-size: 2.2rem; }
   .sp-cases-cta .about-btn { width: 100%; }
-  .sp-reviews .t-card { padding: 2.4rem; }
-  .sp-reviews .t-text { font-size: 1.4rem; }
   .sp-faq-q h3 { font-size: 1.7rem; }
   .sp-faq-a { padding-right: 0; }
   .sp-cta-btns { flex-direction: column; width: 100%; }
