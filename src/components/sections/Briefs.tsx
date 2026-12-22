@@ -36,7 +36,10 @@ const SPHERE_FOLDERS = [
   'Brandbook', // brandbook
   'mobile', // landing-page
   'Video', // video
-  'Baner', // banner
+  // banner. НЕ називати папку «Baner»/«banner»/«ads»: блокувальники реклами
+  // (uBlock/AdBlock/Brave, фільтри EasyList) ріжуть такі шляхи — кадри не
+  // вантажились, і на табі «Банери» сфера лишалась без іконки.
+  'Mockup',
 ]
 const SPHERE_FRAMES = 48
 const SPHERE_REST = 25 // кадр (1-based), де іконка дивиться прямо в кадр
@@ -59,18 +62,26 @@ function Sphere3D({ idx }: { idx: number }) {
 
   // Один кадр: перевикористовуємо вже створений Image (навіть якщо він ще вантажиться),
   // щоб не дублювати запити між loadSeq і пріоритетним кадром з іконкою.
+  // Кадр, що не завантажився (обрив мережі, ERR_INSUFFICIENT_RESOURCES на мобілці),
+  // викидаємо з кешу — інакше битий Image жив вічно, draw() його мовчки пропускав,
+  // і сфера назавжди лишалась на кадрі-«шві» без іконки (баг з «Банерами»).
   const ensureFrame = useCallback(
     (seq: number, frame: number) =>
-      new Promise<void>((resolve) => {
+      new Promise<boolean>((resolve) => {
         let img = imagesRef.current[seq][frame - 1]
         if (!img) {
           img = new Image()
           img.src = sphereFrameSrc(seq, frame)
           imagesRef.current[seq][frame - 1] = img
         }
-        if (img.complete) return resolve()
-        img.addEventListener('load', () => resolve(), { once: true })
-        img.addEventListener('error', () => resolve(), { once: true })
+        const el = img
+        const fail = () => {
+          if (imagesRef.current[seq][frame - 1] === el) imagesRef.current[seq][frame - 1] = null
+          resolve(false)
+        }
+        if (el.complete) return el.naturalWidth ? resolve(true) : fail()
+        el.addEventListener('load', () => resolve(true), { once: true })
+        el.addEventListener('error', fail, { once: true })
       }),
     [],
   )
@@ -78,8 +89,9 @@ function Sphere3D({ idx }: { idx: number }) {
   const loadSeq = useCallback(
     async (seq: number) => {
       if (loaded.current.has(seq)) return
-      await Promise.all(Array.from({ length: SPHERE_FRAMES }, (_, i) => ensureFrame(seq, i + 1)))
-      loaded.current.add(seq)
+      const ok = await Promise.all(Array.from({ length: SPHERE_FRAMES }, (_, i) => ensureFrame(seq, i + 1)))
+      // «завантаженою» вважаємо секвенцію лише якщо прийшли ВСІ кадри
+      if (ok.every(Boolean)) loaded.current.add(seq)
     },
     [ensureFrame],
   )
@@ -87,14 +99,29 @@ function Sphere3D({ idx }: { idx: number }) {
   const draw = useCallback((seq: number, frame: number) => {
     const canvas = canvasRef.current
     const img = imagesRef.current[seq]?.[frame - 1]
-    if (!canvas || !img || !img.complete || !img.naturalWidth) return
+    if (!canvas || !img || !img.complete || !img.naturalWidth) return false
     const ctx = canvas.getContext('2d')
-    if (!ctx) return
+    if (!ctx) return false
     ctx.clearRect(0, 0, canvas.width, canvas.height)
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
     curSeq.current = seq
     curFrame.current = frame
+    return true
   }, [])
+
+  // Гарантовано показати кадр з іконкою: якщо його ще немає (або він упав) —
+  // довантажити (з кількома спробами) і намалювати, поки таб не змінився.
+  const drawRest = useCallback(
+    async (seq: number, isStale: () => boolean) => {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (isStale()) return
+        if (draw(seq, SPHERE_REST)) return
+        await ensureFrame(seq, SPHERE_REST)
+      }
+      if (!isStale()) draw(seq, SPHERE_REST)
+    },
+    [draw, ensureFrame],
+  )
 
   // mount: завантажити активну сферу, показати кадр з іконкою, потім фоном
   // дотягнути решту секвенцій (по черзі, щоб не забивати мережу)
@@ -103,7 +130,9 @@ function Sphere3D({ idx }: { idx: number }) {
     ;(async () => {
       await loadSeq(idx)
       if (!alive) return
-      draw(idx, SPHERE_REST)
+      // поки вантажилась перша секвенція, таб могли вже перемкнути — тоді
+      // сферу веде ефект зміни табу, і тут не перемальовуємо її старою іконкою
+      if (prevIdx.current === idx && !rafRef.current) await drawRest(idx, () => !alive || prevIdx.current !== idx)
       for (let s = 0; s < SPHERE_FOLDERS.length; s++) {
         if (s === idx) continue
         if (!alive) return
@@ -125,6 +154,7 @@ function Sphere3D({ idx }: { idx: number }) {
     if (from === to) return
 
     let cancelled = false
+    const isStale = () => cancelled
     // попередній перекат зупиняємо одразу, а не коли довантажиться нова секвенція —
     // інакше він домальовував іконку ПОПЕРЕДНЬОГО табу під новим підписом
     if (rafRef.current) cancelAnimationFrame(rafRef.current)
@@ -134,9 +164,7 @@ function Sphere3D({ idx }: { idx: number }) {
         // Повільна мережа / швидкі кліки: секвенція ще не вся. Не чекаємо 48 кадрів —
         // беремо пріоритетно кадр з іконкою і показуємо його без перекату; решта
         // кадрів довантажується, наступні перемикання вже будуть з анімацією.
-        await ensureFrame(to, SPHERE_REST)
-        if (cancelled) return
-        draw(to, SPHERE_REST)
+        await drawRest(to, isStale)
         void loadSeq(to)
         return
       }
@@ -144,7 +172,7 @@ function Sphere3D({ idx }: { idx: number }) {
 
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       if (reduce) {
-        draw(to, SPHERE_REST)
+        await drawRest(to, isStale)
         return
       }
 
@@ -183,8 +211,10 @@ function Sphere3D({ idx }: { idx: number }) {
         if (t < 1) {
           rafRef.current = requestAnimationFrame(loop)
         } else {
-          draw(to, SPHERE_REST)
           rafRef.current = 0
+          // якщо кадр з іконкою не намалювався (не довантажився) — не лишаємо
+          // сферу на «шві», а дотягуємо кадр і малюємо його
+          if (!draw(to, SPHERE_REST)) void drawRest(to, isStale)
         }
       }
       rafRef.current = requestAnimationFrame(loop)

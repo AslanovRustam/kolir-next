@@ -10,7 +10,7 @@ export const CASE_COVERS: Record<string, string> = {
   "ice-dating": "/images/ice_dating/cover.webp",
   "1st-legion": "/images/1st_legion/cover.webp",
   "wirex-brand": "/images/wirex/brand-book/cover.webp",
-  "wirex-banners": "/images/wirex/banners/cover.webp",
+  "wirex-banners": "/images/wirex/slides/cover.webp",
   "kylon": "/images/kylon/Коробочка с кулоном.webp",
   "hc": "/images/medicine/cover.webp",
   "eps": "/images/eps/cover.webp",
