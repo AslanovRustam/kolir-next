@@ -49,7 +49,7 @@ const sphereFrameSrc = (seq: number, frame: number) =>
 
 // Прокручувана 3D-сфера: при зміні табу секвенція доходить до «шва» (кадр 1 чи 48,
 // де сфера без іконки), безшовно підміняє папку й докручує до іконки нового табу.
-function Sphere3D({ idx }: { idx: number }) {
+export function Sphere3D({ idx, className = 'briefs2-ball' }: { idx: number; className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const imagesRef = useRef<(HTMLImageElement | null)[][]>(
     SPHERE_FOLDERS.map(() => Array<HTMLImageElement | null>(SPHERE_FRAMES).fill(null)),
@@ -228,7 +228,7 @@ function Sphere3D({ idx }: { idx: number }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idx])
 
-  return <canvas ref={canvasRef} width={500} height={500} className="briefs2-ball" aria-hidden="true" />
+  return <canvas ref={canvasRef} width={500} height={500} className={className} aria-hidden="true" />
 }
 
 export default function Briefs({

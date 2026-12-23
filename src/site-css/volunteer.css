@@ -324,10 +324,10 @@
   }
   .volunteer-page .vol-card-body h3 {
     margin: 0 0 0.8rem;
-    font-family: 'stolzl', sans-serif;
-    font-weight: 400;
-    font-size: 1.9rem;
-    line-height: 1.12;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    line-height: 1.2;
     color: #161616;
   }
   .volunteer-page .vol-card-body p {
@@ -1092,10 +1092,10 @@
   }
   .volunteer-page .vol-card-body h3 {
     margin: 0 0 1rem;
-    font-family: 'stolzl', sans-serif;
-    font-weight: 500;
-    font-size: 2.6rem;
-    line-height: 1.1;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: 2.1rem;
+    line-height: 1.2;
     color: #161616;
   }
   .volunteer-page .vol-card-body p {

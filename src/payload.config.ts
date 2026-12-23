@@ -18,6 +18,7 @@ import { HomeServices } from './globals/HomeServices'
 import { HomeBriefs } from './globals/HomeBriefs'
 import { HomeTestimonials } from './globals/HomeTestimonials'
 import { FooterG } from './globals/FooterG'
+import { withFixedApostrophes } from './lib/apostrophe'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -30,7 +31,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Submissions],
-  globals: [HomeHero, HomeAbout, HeaderNav, HomeContact, HomeServices, HomeBriefs, HomeTestimonials, FooterG],
+  globals: [HomeHero, HomeAbout, HeaderNav, HomeContact, HomeServices, HomeBriefs, HomeTestimonials, FooterG].map(withFixedApostrophes),
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

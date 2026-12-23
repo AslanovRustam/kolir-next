@@ -16,8 +16,8 @@ import {
   Cases,
   Reviews,
   FaqList,
-  Cta,
 } from '../../../../components/services/ServiceBlocks'
+import BriefPicker from '../../../../components/services/BriefPicker'
 import '../../../../site-css/about.css'
 import '../../../../site-css/services.css'
 
@@ -75,15 +75,14 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
       <FaqList items={hub.faq} locale={locale} />
       {/* 11. Заклик до дії: усі 7 брифів */}
       <div id="briefs-list">
-        <Cta
-          locale={locale}
-          title={locale === 'en' ? 'Not sure where to start?' : 'Не знаєте, з чого почати?'}
+        <BriefPicker
+          title={locale === 'en' ? 'Not sure where to start?' : 'Не знаєте, з\u00a0чого почати?'}
           text={
             locale === 'en'
               ? 'Pick the brief closest to your task, or write to us and we’ll help.'
               : 'Оберіть бриф, найближчий до вашої задачі, або напишіть нам, і ми підкажемо.'
           }
-          chips={hub.briefs}
+          chips={hub.briefs.map((b) => ({ label: b.label, href: localeHref(b.href, locale), path: b.href }))}
         />
       </div>
       <div className="shell sp-contact">

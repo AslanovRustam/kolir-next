@@ -114,7 +114,7 @@
 .portfolio-root h2,
 .portfolio-root h3,
 .portfolio-root h4 {
-  font-family: 'stolzl', system-ui, sans-serif;
+  font-family: 'Unbounded', system-ui, sans-serif; /* правило стилю: усі заголовки — Unbounded */
   letter-spacing: -0.02em;
 }
 .portfolio-root ::selection {

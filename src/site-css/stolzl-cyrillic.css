@@ -1,0 +1,11 @@
+/* Stolzl — кирилиця, латиниця з діакритикою («Nākotne»), стрілки (self-hosted). Набір Adobe Fonts (use.typekit.net/acq3mav.css)
+   віддає Stolzl БЕЗ кириличних гліфів: цифри й латиниця малювались Stolzl, а
+   українські літери — системним шрифтом («1–2 тижні», «Playable» поруч із «Банери»
+   виглядали різними шрифтами). Тут ті самі накреслення лише для символів,
+   яких бракує (unicode-range); базова латиниця і цифри лишаються з Adobe.
+   Ваги — як у наборі Adobe: Book 300, Regular 400, Medium 500, Bold 700.
+   Якщо в налаштуваннях набору увімкнути кирилицю — цей файл можна видалити. */
+@font-face{font-family:'stolzl';font-style:normal;font-weight:300;font-display:swap;src:url(/fonts/Stolzl-Book.woff2) format('woff2');unicode-range:U+0100-017F, U+0300-0338, U+0400-052F, U+2116, U+2190-2199;}
+@font-face{font-family:'stolzl';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/Stolzl-Regular.woff2) format('woff2');unicode-range:U+0100-017F, U+0300-0338, U+0400-052F, U+2116, U+2190-2199;}
+@font-face{font-family:'stolzl';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/Stolzl-Medium.woff2) format('woff2');unicode-range:U+0100-017F, U+0300-0338, U+0400-052F, U+2116, U+2190-2199;}
+@font-face{font-family:'stolzl';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/Stolzl-Bold.woff2) format('woff2');unicode-range:U+0100-017F, U+0300-0338, U+0400-052F, U+2116, U+2190-2199;}

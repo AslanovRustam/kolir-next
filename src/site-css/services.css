@@ -48,17 +48,60 @@
   display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 2.4rem;
   margin: 0; padding: 0; list-style: none;
 }
-.sp-steps > li { display: flex; }
 .sp-tile { display: flex; flex-direction: column; flex: 1; padding: 2.8rem 2.6rem 3.2rem; }
 .sp-tile .about-card-title { font-size: 2rem; }
-/* плитка без номера (задачі) — заголовок одразу зверху */
-.sp-tile .about-card-swirl + .about-card-title { margin-top: 0; }
-.sp-tile-time {
-  align-self: flex-start; margin-top: auto; padding: .5rem 1.4rem;
-  border-radius: 3rem; background: rgba(109, 0, 241, .08); color: var(--c-6D00F1);
-  font-family: "stolzl", sans-serif; font-size: 1.4rem; line-height: 1.4;
+/* ── Задачі: білі картки 7/5 + 5/7 з жовтим візерунком ─────────────────── */
+/* Візерунок має власну колонку --dots праворуч: текст у неї не заходить. */
+.sp-tasks { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2.4rem; }
+.sp-task {
+  --pad: 4rem; --dot: 2.4rem; --dots: calc(var(--dot) * 8);
+  position: relative; overflow: hidden;
+  grid-column: span 5; min-height: 22rem;
+  padding: var(--pad) calc(var(--dots) + 2rem) var(--pad) var(--pad);
+  border-radius: 3rem; background: var(--c-white); color: var(--c-222222);
 }
-.sp-tile .about-card-text + .sp-tile-time { margin-top: 2rem; }
+.sp-task:nth-child(4n + 1), .sp-task:nth-child(4n) { grid-column: span 7; --dots: calc(var(--dot) * 15); }
+.sp-task-dots {
+  position: absolute; right: 0; top: 0; bottom: 0; width: var(--dots); pointer-events: none;
+  background: var(--c-yellow2); opacity: .5;   /* як завиток сусідніх білих карток */
+  -webkit-mask: url(/img/brand_line/dots.svg) no-repeat left bottom / calc(var(--dot) * 19) auto;
+          mask: url(/img/brand_line/dots.svg) no-repeat left bottom / calc(var(--dot) * 19) auto;
+}
+.sp-task-title {
+  margin: 0; max-width: 48rem; overflow-wrap: break-word; text-wrap: balance;
+  font-weight: 600; font-size: 2.6rem; line-height: 1.2;
+}
+/* відступ до заголовка помітно менший за поле картки (внутрішнє < зовнішнє) */
+.sp-task-text {
+  margin: 1.4rem 0 0; max-width: 48rem;
+  font-family: "stolzl", sans-serif; font-size: 1.7rem; line-height: 1.6;
+}
+
+/* ── Етапи: темні плитки ───────────────────────────────────────────────── */
+.sp-step {
+  position: relative; overflow: hidden; isolation: isolate; container-type: inline-size;
+  display: flex; flex-direction: column; min-height: 21rem; padding: 2.4rem 2.4rem 2.2rem;
+  border-radius: 3rem; background: var(--c-161616); color: var(--c-white);
+}
+.sp-step-title { margin: 0; font-weight: 600; font-size: 1.9rem; line-height: 1.25; }
+.sp-step-text {
+  margin: 1rem 0 2.6rem;   /* запас знизу — висота видимої частини цифри */
+  font-family: "stolzl", sans-serif; font-size: 1.5rem; line-height: 1.55; color: rgba(255,255,255,.72);
+}
+.sp-step-text:last-child { margin-bottom: 5.6rem; }   /* етап без терміну */
+/* margin-top:auto → терміни всіх плиток стоять на одній нижній лінії */
+.sp-step-time {
+  align-self: flex-start; margin-top: auto; padding: .5rem 1.2rem;
+  border-radius: 3rem; background: #322D15; color: var(--yellow); /* жовтий 12% на #161616, непрозорий */
+  font-family: "stolzl", sans-serif; font-weight: 400; font-size: 1.4rem; line-height: 1.4;
+}
+/* велика цифра-фон: стоїть на нижньому краї картки, зрізано лише трохи знизу */
+.sp-step-num {
+  position: absolute; right: 1.2rem; bottom: -.09em; z-index: -1; pointer-events: none;
+  font-family: "Unbounded", sans-serif; font-weight: 600; line-height: .74;
+  font-size: 8.4rem; font-size: clamp(7.2rem, 41cqw, 10rem);   /* вужча плитка — менша цифра, щоб не торкалась терміну */
+  color: rgba(255,255,255,.08);
+}
 .sp-steps-total {
   margin: 3.2rem 0 0; text-align: center;
   font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 1.8rem; color: var(--yellow);
@@ -119,27 +162,53 @@
 }
 
 /* ── Заклик до дії ─────────────────────────────────────────────────────── */
-/* закорючка м'якша (була надто контрастна) */
-.sp-cta .about-cta-swirl { opacity: .3; }
+/* сторінка послуги: біла картка між жовтою рейкою і фіолетовими контактами */
+.sp-cta .about-band { background: var(--c-white); }
+.sp-cta .about-cta-swirl { background: var(--c-yellow2); opacity: 1; }
+.sp-cta .about-cta-title { color: var(--c-222222); }
 .sp-cta-copy { max-width: 66rem; }
 .sp-cta-text {
   margin: 1.6rem 0 0; font-family: "stolzl", sans-serif; font-size: 1.7rem; line-height: 1.6;
-  color: rgba(255,255,255,.78);
+  color: var(--c-222222);
 }
 .sp-cta-btns { display: flex; gap: 1.4rem; flex-wrap: wrap; }
-.sp-chips {
-  display: flex; flex-wrap: wrap; gap: 1.2rem; max-width: 64rem;
-  margin: 0; padding: 0; list-style: none;
+.sp-btn-line { background: transparent; color: var(--inner); box-shadow: inset 0 0 0 .15rem var(--inner); }
+
+/* ── «Не знаєте, з чого почати?»: жовтий блок зі сферою ────────────────── */
+/* сфера виходить за верхній край → смуга не обрізає, завиток клипає .sp-start-clip */
+.sp-start { margin-top: 18rem; }
+.sp-start .about-band { background: var(--yellow); overflow: visible; }
+.sp-start-clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; z-index: -1; pointer-events: none; }
+.sp-start-swirl {
+  position: absolute; right: -4rem; top: -16rem; width: 78rem; height: 78rem;
+  background: var(--c-yellow2);
+  -webkit-mask: url(/img/brand_line/Vector.svg) no-repeat center / contain;
+          mask: url(/img/brand_line/Vector.svg) no-repeat center / contain;
+  transform: rotate(-40deg);
 }
-/* бриф — повноцінна залита кнопка зі стрілкою */
+.sp-start .about-inner { padding: 5.6rem 0 6.4rem; flex-wrap: nowrap; gap: 6rem; }
+.sp-start-copy { flex: 1 1 auto; min-width: 0; max-width: 82rem; }
+.sp-start .about-cta-title { max-width: none; font-size: 4.6rem; color: var(--c-2c0060); text-wrap: balance; }
+.sp-start .sp-cta-text { max-width: 60rem; text-wrap: balance; }
+.sp-start-visual { position: relative; flex: 0 0 48rem; align-self: stretch; }
+.sp-start-ball { position: absolute; left: 0; bottom: -2.4rem; width: 48rem; height: 48rem; max-width: none; }
+
+.sp-chips {
+  display: flex; flex-wrap: wrap; gap: 1.2rem; max-width: 66rem;
+  margin: 3.2rem 0 0; padding: 0; list-style: none;
+}
+/* бриф — повноцінна залита кнопка зі стрілкою; активна = іконка на сфері */
 .sp-chip {
   display: inline-flex; align-items: center; gap: 1rem; min-height: 4.6rem; padding: 1rem 2.2rem;
-  border-radius: 3rem; background: var(--yellow); color: var(--inner);
-  font-family: "stolzl", sans-serif; font-size: 1.6rem; text-decoration: none;
-  transition: background .2s ease, color .2s ease, transform .25s cubic-bezier(.22,.61,.36,1);
+  border-radius: 3rem; background: var(--inner); color: var(--c-white);
+  font-family: "stolzl", sans-serif; font-weight: 400; font-size: 1.6rem; text-decoration: none;
+  transition: background .25s ease, color .25s ease;
 }
-.sp-chip-ico { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; }
-.sp-chip:hover { background: var(--c-white); color: var(--inner); }
+.sp-chip-ico { flex: 0 0 auto; width: 1.2rem; height: 1.2rem; transition: transform .25s ease; }
+.sp-chip.is-active { background: var(--c-white); color: var(--inner); }
+.sp-chip:hover .sp-chip-ico { transform: translate(.2rem, -.2rem); }
+/* жовтий фокус на жовтому/білому не видно */
+.sp-page .sp-start a:focus-visible, .sp-page .sp-cta a:focus-visible { outline-color: var(--c-2c0060); border-radius: 3rem; }
 
 .sp-contact { margin-top: 8rem; }
 
@@ -156,6 +225,11 @@
    не нульові — .testimonials має overflow:hidden і обрізав би край телефона */
 .sp-page .sp-testi .testimonials { padding-top: 1rem; padding-bottom: 4rem; }
 
+/* заголовок рейки — у розмір решти заголовків сторінки (.about-section-title) */
+@media (min-width: 768px) {
+  .sp-page .services-title, .sp-page .t-title { font-size: 4rem; }
+}
+
 /* ── Фокус з клавіатури ────────────────────────────────────────────────── */
 .sp-page a:focus-visible,
 .sp-faq-q:focus-visible {
@@ -165,6 +239,20 @@
 @media (prefers-reduced-motion: reduce) {
   .sp-case-img img, .sp-faq-ico::before, .sp-faq-ico::after { transition: none; }
   .sp-case:hover .sp-case-img img { transform: none; }
+  .sp-chip, .sp-chip-ico { transition: none; }
+}
+
+/* вужче за 1400: картки задач рівні (6/6) з меншим візерунком, інакше тексту
+   бракує місця і довгі слова рвуться */
+@media (max-width: 1399px) {
+  .sp-task, .sp-task:nth-child(n) { --dot: 2rem; --dots: calc(var(--dot) * 8); grid-column: span 6; }
+}
+
+/* вузький десктоп: п'ять етапів в один ряд затісні → 3 + 2 */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .sp-steps--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sp-steps--5 > li { grid-column: span 2; }
+  .sp-steps--5 > li:nth-child(n + 4) { grid-column: span 3; }
 }
 
 /* ── Планшет ≤1199 ─────────────────────────────────────────────────────── */
@@ -172,6 +260,18 @@
   .sp-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sp-hero-title { font-size: 4.2rem; }
+  .sp-task, .sp-task:nth-child(n) { --pad: 3.2rem; --dot: 1.6rem; min-height: 20rem; }
+  .sp-task-title { font-size: 2.2rem; }
+  .sp-step { min-height: 18rem; }
+  .sp-step:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* без порожньої клітинки у 2 колонках */
+  .sp-start .about-inner { gap: 3rem; }
+  .sp-start .about-cta-title { font-size: 3.6rem; }
+  .sp-start-visual { flex-basis: 34rem; }
+  .sp-start-ball { width: 36rem; height: 36rem; bottom: 2rem; }
+}
+
+@media (max-width: 1023px) {
+  .sp-task, .sp-task:nth-child(n) { --dot: 2rem; --dots: calc(var(--dot) * 15); grid-column: 1 / -1; }
 }
 
 /* ── Мобайл ≤767 ───────────────────────────────────────────────────────── */
@@ -183,6 +283,7 @@
   .sp-page > .shell,
   .sp-page .about-band.sp-section,
   .sp-page .about-band.sp-hero,
+  .sp-page .sp-start > .about-band,
   .sp-page .sp-cta > .about-band { width: calc(100% - 1.2rem); }
   /* контент секцій (кейси, плитки, FAQ) — 2rem від краю екрана, як сітка /portfolio:
      .6rem поле смуги + 1.4rem з кожного боку */
@@ -201,6 +302,21 @@
   .sp-hero-cta { flex-direction: column; }
   .sp-hero-cta .about-btn { width: 100%; }
   .sp-tiles { grid-template-columns: 1fr; gap: 1.6rem; }
+  .sp-tasks { grid-template-columns: 1fr; gap: 1.2rem; }
+  .sp-task, .sp-task:nth-child(n) { --pad: 2.6rem; --dot: 1.6rem; --dots: calc(var(--dot) * 5); grid-column: auto; min-height: 0; padding-right: calc(var(--dots) + 1.2rem); }
+  .sp-task-title { font-size: 2rem; }
+  .sp-task-text { margin-top: 1rem; font-size: 1.6rem; }
+  .sp-steps { gap: 1.2rem; }
+  .sp-step { min-height: 15rem; }
+  /* сфера — зверху по центру, наполовину над карткою */
+  .sp-start { margin-top: 15rem; }
+  .sp-start .about-inner { flex-direction: column-reverse; align-items: stretch; gap: 2.4rem; padding: 0 0 3.2rem; width: calc(100% - 4.8rem); }
+  .sp-start-visual { flex: 0 0 14rem; align-self: center; width: 24rem; }
+  .sp-start-ball { width: 24rem; height: 24rem; top: auto; bottom: 0; }
+  .sp-start-swirl { width: 48rem; height: 48rem; right: -14rem; top: -8rem; }
+  .sp-start .about-cta-title { font-size: 3rem; }
+  .sp-chips { gap: 1rem; margin-top: 2.4rem; }
+  .sp-chip { padding: 1rem 1.8rem; }
   .sp-cases { grid-template-columns: 1fr; gap: 3.2rem; }
   .sp-cases-cta { flex-direction: column; text-align: center; gap: 2rem; margin-top: 3.2rem; }
   .sp-cases-cta-text { font-size: 2.2rem; }

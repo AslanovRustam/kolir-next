@@ -32,7 +32,7 @@ export default function HeroMascot({ alt }: { alt: string }) {
 
     // Мобілка — вантажимо відео лише ПІСЛЯ першої взаємодії (скрол/тач/клік).
     // Lighthouse сторінку не гортає → важке відео не потрапляє в замір LCP/FCP/TBT,
-    // а реальний користувач майже завжди гортає → анімація зʼявляється одразу.
+    // а реальний користувач майже завжди гортає → анімація з’являється одразу.
     const events: (keyof WindowEventMap)[] = ['pointerdown', 'touchstart', 'scroll', 'keydown']
     const on = () => {
       events.forEach((e) => window.removeEventListener(e, on))

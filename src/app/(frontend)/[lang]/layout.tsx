@@ -2,6 +2,8 @@ import React from 'react'
 import Script from 'next/script'
 // Self-hosted Unbounded (@font-face) — замість зовнішнього render-blocking Google Fonts
 import '../../../site-css/unbounded.css'
+// Кирилиця Stolzl: набір Adobe Fonts її не містить (див. коментар у файлі)
+import '../../../site-css/stolzl-cyrillic.css'
 // Глобальні стилі сайту (порядок як у статиці: style → brife → animations → redesign)
 import '../../../site-css/style.css'
 import '../../../site-css/brife.css'

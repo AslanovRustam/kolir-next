@@ -124,15 +124,14 @@ export function Hero({
 const cols = (n: number) => (n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : n === 5 ? 5 : 4)
 const colsStyle = (n: number) => ({ '--cols': cols(n) }) as React.CSSProperties
 
-/** Біла плитка (як «Що ви отримуєте»): номер — опційно, тег терміну — опційно. */
-function Tile({ num, title, text, time }: { num?: number; title: string; text: string; time?: string }) {
+/** Біла плитка «Що ви отримуєте». */
+function Tile({ num, title, text }: { num: number; title: string; text: string }) {
   return (
     <article className="about-card sp-tile">
       <span className="about-card-swirl" aria-hidden="true" />
-      {num ? <span className="about-card-num">{String(num).padStart(2, '0')}</span> : null}
+      <span className="about-card-num">{String(num).padStart(2, '0')}</span>
       <h3 className="about-card-title">{title}</h3>
       <p className="about-card-text">{text}</p>
-      {time ? <span className="sp-tile-time">{time}</span> : null}
     </article>
   )
 }
@@ -152,14 +151,20 @@ export function Included({ items, locale }: { items: Card[]; locale: Locale }) {
   )
 }
 
+/** Задачі — чотири білі картки різної ширини (7/5 + 5/7) з жовтим візерунком
+    із кружків (той самий, що у кейса Strichka на головній). */
 export function Scenarios({ items, locale }: { items: Card[]; locale: Locale }) {
   return (
     <section className="about-band sp-section">
       <div className="about-inner">
         <SectionHead title={UI[locale].scenariosTitle} />
-        <div className="sp-tiles" style={colsStyle(items.length)}>
+        <div className="sp-tasks">
           {items.map((c) => (
-            <Tile key={c.title} title={c.title} text={c.text} />
+            <article className="sp-task" key={c.title}>
+              <span className="sp-task-dots" aria-hidden="true" />
+              <h3 className="sp-task-title">{c.title}</h3>
+              <p className="sp-task-text">{c.text}</p>
+            </article>
           ))}
         </div>
       </div>
@@ -167,15 +172,22 @@ export function Scenarios({ items, locale }: { items: Card[]; locale: Locale }) 
   )
 }
 
+/** Етапи — темні плитки, як відгуки на головній: номер — ледь помітна велика
+    цифра в куті (порядок для скрінрідерів дає <ol>), терміни — на одній лінії внизу. */
 export function Steps({ items, total, locale }: { items: Step[]; total?: string; locale: Locale }) {
   return (
     <section className="about-band sp-section">
       <div className="about-inner">
         <SectionHead title={UI[locale].stepsTitle} />
-        <ol className="sp-tiles sp-steps" style={colsStyle(items.length)}>
+        <ol className={items.length === 5 ? 'sp-tiles sp-steps sp-steps--5' : 'sp-tiles sp-steps'} style={colsStyle(items.length)}>
           {items.map((s, i) => (
-            <li key={s.title}>
-              <Tile num={i + 1} title={s.title} text={s.text} time={s.time} />
+            <li className="sp-step" key={s.title}>
+              <span className="sp-step-num" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3 className="sp-step-title">{s.title}</h3>
+              <p className="sp-step-text">{s.text}</p>
+              {s.time ? <span className="sp-step-time">{s.time}</span> : null}
             </li>
           ))}
         </ol>
@@ -276,20 +288,17 @@ export function OtherServices({ current, locale }: { current: ServiceSlug; local
   )
 }
 
-const CHIP_ARROW =
-  'M1.25027 13.7507C0.559943 13.7507 8.25672e-06 13.1908 -3.26415e-05 12.5004L0.000398584 1.25034C0.00040735 0.56 0.559922 0.000485181 1.25027 0.000476415L12.5004 4.48312e-05C13.1907 8.52922e-05 13.7506 0.560021 13.7507 1.25034C13.7507 1.94067 13.1907 2.5006 12.5004 2.50064L4.2679 2.50021L12.7584 10.9908C13.2466 11.4789 13.2466 12.2704 12.7584 12.7585C12.2703 13.2467 11.4788 13.2467 10.9907 12.7585L2.50013 4.26798L2.50056 12.5004C2.50052 13.1908 1.9406 13.7507 1.25027 13.7507Z'
-
+/** Заклик на сторінці послуги. Біла картка: стоїть між жовтою рейкою послуг і
+    фіолетовими контактами, тож не зливається з жодною. */
 export function Cta({
   title,
   text,
   buttons,
-  chips,
   locale,
 }: {
   title: string
   text: string
-  buttons?: Link[]
-  chips?: Link[]
+  buttons: Link[]
   locale: Locale
 }) {
   return (
@@ -301,35 +310,18 @@ export function Cta({
             <h2 className="about-cta-title">{title}</h2>
             <p className="sp-cta-text">{text}</p>
           </div>
-          {buttons?.length ? (
-            <div className="sp-cta-btns">
-              {buttons.map((b, i) => (
-                <a
-                  key={b.href}
-                  className={i === 0 ? 'about-btn about-btn--yellow' : 'about-btn'}
-                  href={href(b.href, locale)}
-                  data-magnetic="0.2"
-                >
-                  {b.label}
-                </a>
-              ))}
-            </div>
-          ) : null}
-          {chips?.length ? (
-            /* Брифи — залиті кнопки зі стрілкою (не «теги»): видно, що на них можна натиснути */
-            <ul className="sp-chips">
-              {chips.map((c) => (
-                <li key={c.href}>
-                  <a className="sp-chip" href={localeHref(c.href, locale)} data-magnetic="0.2">
-                    <span>{c.label}</span>
-                    <svg className="sp-chip-ico" width="12" height="12" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
-                      <path d={CHIP_ARROW} fill="currentColor" transform="rotate(90 7 7)" />
-                    </svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <div className="sp-cta-btns">
+            {buttons.map((b, i) => (
+              <a
+                key={b.href}
+                className={i === 0 ? 'about-btn' : 'about-btn sp-btn-line'}
+                href={href(b.href, locale)}
+                data-magnetic="0.2"
+              >
+                {b.label}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

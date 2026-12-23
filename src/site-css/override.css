@@ -264,7 +264,7 @@
 /* Заголовки на мобілці: редизайн виставляв Unbounded лише на десктопі
    (@media min-width:768px), тож на мобільній .hero-title успадковував Stolzl 400,
    а .ck-form-title — Stolzl 500. Повертаємо Unbounded як на десктопі (вага 900/600).
-   (.services-title/.svc-title навмисно лишаються Stolzl — вони такі й на десктопі.) */
+   Загальне правило для всіх заголовків — «ПРАВИЛО СТИЛЮ» наприкінці файлу. */
 @media (max-width: 767px) {
   .hero-title {
     font-family: 'Unbounded', sans-serif;
@@ -405,8 +405,7 @@
 
 /* ─────────────────────────────────────────────────────────────────────────
    «Що ми робимо» (головна, /services, сторінки послуг): назва послуги —
-   фірмовий Unbounded, як інші заголовки (правка клієнта 12.2026; раніше
-   навмисно лишали Stolzl — див. коментар вище). */
+   фірмовий Unbounded, як інші заголовки (правка клієнта 12.2026). */
 .svc-title {
   font-family: 'Unbounded', sans-serif;
   font-weight: 600;
@@ -437,4 +436,23 @@
     background: rgba(255, 255, 255, .3); transition: width .2s ease, background .2s ease;
   }
   .t-dots span.is-active { width: 4.8rem; background: var(--yellow); }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   ПРАВИЛО СТИЛЮ: усі заголовки (h1–h6) — Unbounded. Базовий селектор тегу, тож
+   новий заголовок без власного font-family вже не успадкує Stolzl від body.
+   Розмір і вагу задає клас блоку. */
+h1, h2, h3, h4, h5, h6 { font-family: 'Unbounded', sans-serif; }
+
+/* «Що ми робимо» і «Що кажуть клієнти» успадковували Stolzl 400 від body.
+   Unbounded ширший → розмір менший; рівняємо з «Портфоліо» (.hcases-title). */
+@media (min-width: 768px) {
+  .services-title,
+  .t-title {
+    font-weight: 600;
+    font-size: 3.2rem;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
 }
