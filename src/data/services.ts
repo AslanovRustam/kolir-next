@@ -386,15 +386,6 @@ export const HUB = {
     { q: 'Скільки коштують ваші послуги?', a: 'Ціна залежить від обсягу: кількості носіїв, сторінок, концепцій і термінів. Після брифу ми надсилаємо оцінку з переліком робіт і строками, щоб ви бачили, за що платите.' },
     { q: 'Що потрібно від нас для старту?', a: 'Заповнений бриф, контактна особа, яка ухвалює рішення, і матеріали, що вже є: логотип, тексти, приклади, які подобаються. Решту з’ясуємо на першій зустрічі.' },
   ] as Faq[],
-  briefs: [
-    { label: 'Логобук', href: '/brief/logobook' },
-    { label: 'Брендбук', href: '/brief/brandbook' },
-    { label: 'Сайт', href: '/brief/website' },
-    { label: 'Лендінг', href: '/brief/landing-page' },
-    { label: 'Відео', href: '/brief/video' },
-    { label: 'Банери', href: '/brief/banner' },
-    { label: 'Playable', href: '/brief/playable' },
-  ] as Link[],
 }
 
 /** Порядок карток на головній (CMS home-services) → сторінки послуг. */
@@ -642,7 +633,6 @@ const HUB_EN = {
     { q: 'How much do your services cost?', a: 'The price depends on the scope: the number of applications, pages, concepts and the timeline. After the brief we send an estimate with the list of work and timelines, so you can see what you are paying for.' },
     { q: 'What do you need from us to start?', a: 'A completed brief, a contact person who makes decisions, and any materials you already have: logo, copy, examples you like. We will clarify the rest at the first meeting.' },
   ] as Faq[],
-  briefs: ['Logobook', 'Brand book', 'Website', 'Landing page', 'Video', 'Banners', 'Playable'],
 }
 
 /** Загальна сторінка /services у потрібній мові. */
@@ -654,6 +644,5 @@ export function localizeHub(locale: 'uk' | 'en') {
     scenarios: HUB_EN.scenarios,
     steps: HUB_EN.steps,
     faq: HUB_EN.faq,
-    briefs: HUB.briefs.map((b, i) => ({ ...b, label: HUB_EN.briefs[i] })),
   }
 }

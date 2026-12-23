@@ -51,7 +51,17 @@ const FALLBACK: BriefsContent = {
   ],
 }
 
-export default async function BriefsServer() {
+// Без пропсів — секція головної. /services бере ті самі таби з CMS, але зі своєю
+// шапкою, жовтою смугою і додатковим табом playable.
+export default async function BriefsServer({
+  variant,
+  head,
+  extraTabs = [],
+}: {
+  variant?: 'yellow'
+  head?: Pick<BriefsContent, 'titleLine1' | 'titleLine2' | 'lead'>
+  extraTabs?: BriefTab[]
+} = {}) {
   const locale = await getLocale()
   const t = makeT(locale)
   const payload = await getPayload({ config })
@@ -76,8 +86,9 @@ export default async function BriefsServer() {
     lead: str(d.lead, FALLBACK.lead),
     kicker: str(d.kicker, FALLBACK.kicker),
     ctaLabel: t('Надіслати запит'),
-    tabs,
+    ...head,
+    tabs: [...tabs, ...extraTabs],
   }
 
-  return <Briefs content={content} locale={locale} />
+  return <Briefs content={content} locale={locale} variant={variant} />
 }

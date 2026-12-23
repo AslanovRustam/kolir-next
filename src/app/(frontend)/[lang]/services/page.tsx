@@ -4,6 +4,7 @@ import { pageMeta } from '../../../../lib/seo'
 import JsonLd from '../../../../components/JsonLd'
 import { breadcrumbLd } from '../../../../lib/jsonld'
 import { HUB, SERVICES, localizeHub, localizeService } from '../../../../data/services'
+import BriefsServer from '../../../../components/sections/BriefsServer'
 import ContactServer from '../../../../components/sections/ContactServer'
 import Services from '../../../../components/sections/Services'
 import { localeHref } from '../../../../lib/localeHref'
@@ -17,9 +18,29 @@ import {
   Reviews,
   FaqList,
 } from '../../../../components/services/ServiceBlocks'
-import BriefPicker from '../../../../components/services/BriefPicker'
 import '../../../../site-css/about.css'
 import '../../../../site-css/services.css'
+
+// Сьомий бриф: на головній (CMS home-briefs) його немає. Окремого рендера сфери
+// для playable теж немає — показуємо іконку «play» від відео (індекс 4).
+const PLAYABLE_TAB = {
+  uk: {
+    label: 'Playable',
+    tag: 'Дизайн',
+    title: 'Розробляємо playable-рекламу, яка дає спробувати гру чи застосунок ще до встановлення.',
+    desc: 'Продумуємо сценарій, механіку й технічні вимоги до старту розробки.',
+    href: '/brief/playable',
+    sphere: 4,
+  },
+  en: {
+    label: 'Playable',
+    tag: 'Design',
+    title: 'We build playable ads that let people try a game or app before installing it.',
+    desc: 'We plan the scenario, mechanics and technical requirements before development starts.',
+    href: '/brief/playable',
+    sphere: 4,
+  },
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const locale = await localeFromParams(params)
@@ -73,16 +94,24 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
       <Reviews names={HUB.reviews} />
       {/* 9. FAQ */}
       <FaqList items={hub.faq} locale={locale} />
-      {/* 11. Заклик до дії: усі 7 брифів */}
-      <div id="briefs-list">
-        <BriefPicker
-          title={locale === 'en' ? 'Not sure where to start?' : 'Не знаєте, з\u00a0чого почати?'}
-          text={
+      {/* 11. Заклик до дії: таби брифів з головної (іконка + опис кожної послуги) */}
+      <div className="shell sp-briefs" id="briefs-list">
+        <BriefsServer
+          variant="yellow"
+          head={
             locale === 'en'
-              ? 'Pick the brief closest to your task, or write to us and we’ll help.'
-              : 'Оберіть бриф, найближчий до вашої задачі, або напишіть нам, і ми підкажемо.'
+              ? {
+                  titleLine1: 'Not sure',
+                  titleLine2: 'where to start?',
+                  lead: 'Pick the brief closest to your task, or write to us and we’ll help.',
+                }
+              : {
+                  titleLine1: 'Не знаєте,',
+                  titleLine2: 'з\u00a0чого почати?',
+                  lead: 'Оберіть бриф, найближчий до вашої задачі, або напишіть нам, і ми підкажемо.',
+                }
           }
-          chips={hub.briefs.map((b) => ({ label: b.label, href: localeHref(b.href, locale), path: b.href }))}
+          extraTabs={[PLAYABLE_TAB[locale]]}
         />
       </div>
       <div className="shell sp-contact">

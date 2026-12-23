@@ -4,7 +4,15 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { localeHref } from '../../lib/localeHref'
 import type { Locale } from '../../lib/locale'
 
-type Tab = { label: string; tag: string; title: string; desc: string }
+type Tab = {
+  label: string
+  tag: string
+  title: string
+  desc: string
+  /** для табів поза CMS (playable на /services): свій бриф і своя іконка сфери */
+  href?: string
+  sphere?: number
+}
 type Anim = { from: number; to: number; start: number; dur: number }
 
 export type BriefTab = Tab
@@ -234,13 +242,31 @@ export function Sphere3D({ idx, className = 'briefs2-ball' }: { idx: number; cla
 export default function Briefs({
   content: c,
   locale = 'uk',
+  variant,
 }: {
   content: BriefsContent
   locale?: Locale
+  /** yellow — жовта смуга на /services (там одразу під нею фіолетові контакти) */
+  variant?: 'yellow'
 }) {
   const TABS = c.tabs
-  const hrefAt = (i: number) => (HREFS[i] ? localeHref(HREFS[i], locale) : '#')
+  const hrefAt = (i: number) => {
+    const href = TABS[i]?.href ?? HREFS[i]
+    return href ? localeHref(href, locale) : '#'
+  }
   const [idx, setIdx] = useState(0)
+  const yellow = variant === 'yellow'
+  // На /services блок у самому низу сторінки: ~290 кадрів сфери вантажимо лише
+  // коли до нього доскролили. На головній — одразу, як і було.
+  const rootRef = useRef<HTMLElement>(null)
+  const [near, setNear] = useState(!yellow)
+  useEffect(() => {
+    const el = rootRef.current
+    if (near || !el) return
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '600px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [near])
   const cardRef = useRef<HTMLDivElement>(null)
   const fromH = useRef<number | null>(null)
   const tabsRef = useRef<HTMLDivElement>(null)
@@ -396,11 +422,24 @@ export default function Briefs({
   }, [idx])
 
   return (
-    <section className="briefs briefs--v2" id="briefs" aria-label="Briefs">
+    <section
+      className={`briefs briefs--v2${yellow ? ' briefs--yellow' : ''}`}
+      id="briefs"
+      aria-label="Briefs"
+      ref={rootRef}
+    >
       <div className="briefs2">
         <div className="briefs2-decor" aria-hidden="true">
-          <img className="briefs2-ribbon briefs2-ribbon--left" src="/img/hero/ribbon.webp" alt="" />
-          <img className="briefs2-ribbon briefs2-ribbon--right" src="/img/hero/ribbon-right.webp" alt="" />
+          <img
+            className="briefs2-ribbon briefs2-ribbon--left"
+            src={yellow ? '/img/hero/ribbon-yellow.webp' : '/img/hero/ribbon.webp'}
+            alt=""
+          />
+          <img
+            className="briefs2-ribbon briefs2-ribbon--right"
+            src={yellow ? '/img/hero/ribbon-right-yellow.webp' : '/img/hero/ribbon-right.webp'}
+            alt=""
+          />
         </div>
 
         <div className="briefs2-head" data-reveal="up">
@@ -467,7 +506,7 @@ export default function Briefs({
             </div>
             <div className="briefs2-visual" aria-hidden="true">
               <span className="briefs2-yellow" />
-              <Sphere3D idx={idx} />
+              {near ? <Sphere3D idx={t.sphere ?? idx} /> : null}
             </div>
           </div>
 

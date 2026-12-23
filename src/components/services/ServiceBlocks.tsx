@@ -161,7 +161,12 @@ export function Scenarios({ items, locale }: { items: Card[]; locale: Locale }) 
         <div className="sp-tasks">
           {items.map((c) => (
             <article className="sp-task" key={c.title}>
-              <span className="sp-task-dots" aria-hidden="true" />
+              {/* вишивка: великий ромб + два малі, розкладка по картках — у services.css */}
+              <span className="sp-task-orn" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
               <h3 className="sp-task-title">{c.title}</h3>
               <p className="sp-task-text">{c.text}</p>
             </article>
