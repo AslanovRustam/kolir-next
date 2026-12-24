@@ -3,23 +3,14 @@ import { localeFromParams } from '../../../../lib/locale'
 import { pageMeta } from '../../../../lib/seo'
 import JsonLd from '../../../../components/JsonLd'
 import { breadcrumbLd } from '../../../../lib/jsonld'
-import { HUB, SERVICES, localizeHub, localizeService } from '../../../../data/services'
+import { HUB, localizeHub } from '../../../../data/services'
 import BriefsServer from '../../../../components/sections/BriefsServer'
 import ContactServer from '../../../../components/sections/ContactServer'
-import Services from '../../../../components/sections/Services'
-import { localeHref } from '../../../../lib/localeHref'
-import {
-  UI,
-  Breadcrumbs,
-  Hero,
-  Scenarios,
-  Steps,
-  Cases,
-  Reviews,
-  FaqList,
-} from '../../../../components/services/ServiceBlocks'
+import { UI, Breadcrumbs, Hero, Reviews, FaqList } from '../../../../components/services/ServiceBlocks'
+import { ContactDots, Deck, HeroDots, HubCases, HubSteps, HubTasks } from '../../../../components/services/HubBlocks'
 import '../../../../site-css/about.css'
 import '../../../../site-css/services.css'
+import '../../../../site-css/services-hub.css'
 
 // Сьомий бриф: на головній (CMS home-briefs) його немає. Окремого рендера сфери
 // для playable теж немає — показуємо іконку «play» від відео (індекс 4).
@@ -65,36 +56,26 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
         crumbs={<Breadcrumbs locale={locale} items={[{ name: ui.home, path: '' }, { name: ui.services }]} />}
         h1={m.h1}
         lead={hub.lead}
+        visual={<HeroDots />}
         buttons={[
           { label: locale === 'en' ? 'Fill in a brief' : 'Заповнити бриф', href: '#briefs-list' },
           { label: ui.seeCases, href: '/portfolio' },
         ]}
       />
 
-      {/* 3. Послуги — та сама жовта плитка, що на головній (ховер, стрілка, опис),
-          кожна картка веде на свою сторінку */}
-      <div className="shell sp-svc">
-        <Services
-          id="what-we-do"
-          content={{
-            title: locale === 'en' ? 'What we do' : 'Що ми робимо',
-            kicker: ui.services,
-            cards: SERVICES.map((s) => ({ title: s.meta[locale].name, desc: localizeService(s, locale).hubText })),
-          }}
-          hrefs={SERVICES.map((s) => localeHref(`/services/${s.slug}`, locale))}
-        />
-      </div>
-      {/* 4. Задачі */}
-      <Scenarios items={hub.scenarios} locale={locale} />
-      {/* 5. Як ми працюємо */}
-      <Steps items={hub.steps} locale={locale} />
-      {/* 6. Кейси різних послуг */}
-      <Cases ids={HUB.cases} locale={locale} />
-      {/* 8. Відгук */}
+      {/* 3. Послуги: стос карток, у кожної свій візуал */}
+      <Deck locale={locale} />
+      {/* 4. Портфоліо — одразу після послуг */}
+      <HubCases locale={locale} />
+      {/* 5. Задачі → з якої послуги почати */}
+      <HubTasks items={hub.scenarios} locale={locale} />
+      {/* 6. Етапи: шлях одного знака від брифу до носіїв */}
+      <HubSteps items={hub.steps} locale={locale} />
+      {/* 7. Відгуки */}
       <Reviews names={HUB.reviews} />
-      {/* 9. FAQ */}
+      {/* 8. FAQ */}
       <FaqList items={hub.faq} locale={locale} />
-      {/* 11. Заклик до дії: таби брифів з головної (іконка + опис кожної послуги) */}
+      {/* 9. Заклик до дії: таби брифів з головної (іконка + опис кожної послуги) */}
       <div className="shell sp-briefs" id="briefs-list">
         <BriefsServer
           variant="yellow"
@@ -104,18 +85,22 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
                   titleLine1: 'Not sure',
                   titleLine2: 'where to start?',
                   lead: 'Pick the brief closest to your task, or write to us and we’ll help.',
+                  ctaLabel: 'Fill in the brief',
+                  altLabel: 'Write to us',
                 }
               : {
                   titleLine1: 'Не знаєте,',
                   titleLine2: 'з\u00a0чого почати?',
                   lead: 'Оберіть бриф, найближчий до вашої задачі, або напишіть нам, і ми підкажемо.',
+                  ctaLabel: 'Заповнити бриф',
+                  altLabel: 'Написати нам',
                 }
           }
           extraTabs={[PLAYABLE_TAB[locale]]}
         />
       </div>
       <div className="shell sp-contact">
-        <ContactServer />
+        <ContactServer art={<ContactDots />} />
       </div>
     </main>
   )

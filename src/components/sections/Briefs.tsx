@@ -22,6 +22,8 @@ export type BriefsContent = {
   lead: string
   kicker: string
   ctaLabel: string
+  /** друга кнопка (лише yellow) — веде до форми контактів */
+  altLabel?: string
   tabs: BriefTab[]
 }
 
@@ -392,8 +394,38 @@ export default function Briefs({
   const go = (i: number) => {
     const next = ((i % TABS.length) + TABS.length) % TABS.length
     if (next === idx) return
-    fromH.current = cardRef.current?.offsetHeight ?? null
+    // yellow: тексти всіх табів лежать в одній клітинці, висота картки стала
+    fromH.current = yellow ? null : (cardRef.current?.offsetHeight ?? null)
     setIdx(next)
+  }
+
+  // yellow: стрілки на табах і свайп по картці
+  const onTabKey = (e: React.KeyboardEvent) => {
+    const to =
+      e.key === 'ArrowRight' ? idx + 1
+      : e.key === 'ArrowLeft' ? idx - 1
+      : e.key === 'Home' ? 0
+      : e.key === 'End' ? TABS.length - 1
+      : null
+    if (to === null) return
+    e.preventDefault()
+    go(to)
+    const n = TABS.length
+    tabsRef.current?.querySelectorAll<HTMLElement>('.briefs-tab')[(to + n) % n]?.focus()
+  }
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  const swipe = {
+    onTouchStart: (e: React.TouchEvent) => {
+      touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
+    },
+    onTouchEnd: (e: React.TouchEvent) => {
+      const s = touch.current
+      touch.current = null
+      if (!s) return
+      const dx = e.changedTouches[0].clientX - s.x
+      const dy = e.changedTouches[0].clientY - s.y
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) go(idx + (dx < 0 ? 1 : -1))
+    },
   }
 
   // плавна анімація висоти білої плашки при зміні табу (FLIP по height)
@@ -457,7 +489,7 @@ export default function Briefs({
         </div>
 
         <div className="briefs2-component">
-          <div className="briefs-tabs has-tab-ind" role="tablist" aria-label="Briefs categories" ref={tabsRef}>
+          <div className="briefs-tabs has-tab-ind" role="tablist" aria-label="Briefs categories" ref={tabsRef} onKeyDown={yellow ? onTabKey : undefined}>
             <svg className="briefs-ind-svg" aria-hidden="true" preserveAspectRatio="none" ref={svgRef}>
               <path ref={pathRef} />
             </svg>
@@ -468,6 +500,7 @@ export default function Briefs({
                 type="button"
                 role="tab"
                 aria-selected={i === idx}
+                tabIndex={yellow && i !== idx ? -1 : undefined}
                 onClick={() => go(i)}
               >
                 {tab.label}
@@ -495,26 +528,50 @@ export default function Briefs({
             </button>
           </div>
 
-          <div className="briefs2-card" role="tabpanel" ref={cardRef}>
-            <div className="briefs2-left">
-              <span className="briefs2-tag">{t.tag}</span>
-              <h3 className="briefs2-h3">{t.title}</h3>
-              <p className="briefs2-desc">{t.desc}</p>
-              <a className="briefs2-btn" href={hrefAt(idx)} data-magnetic="0.2">
-                {c.ctaLabel}
-              </a>
-            </div>
-            <div className="briefs2-visual" aria-hidden="true">
+          <div className="briefs2-card" role="tabpanel" ref={cardRef} {...(yellow ? swipe : null)}>
+            {yellow ? (
+              <div className="briefs2-stack">
+                {TABS.map((tab, i) => (
+                  <div className={`briefs2-left${i === idx ? ' is-on' : ''}`} key={tab.label} inert={i !== idx}>
+                    <h3 className="briefs2-h3">{tab.title}</h3>
+                    <p className="briefs2-desc">{tab.desc}</p>
+                    <div className="briefs2-acts">
+                      <a className="briefs2-btn" href={hrefAt(i)}>
+                        {c.ctaLabel}
+                      </a>
+                      {c.altLabel ? (
+                        <a className="briefs2-alt" href="#contact">
+                          {c.altLabel}
+                        </a>
+                      ) : null}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="briefs2-left">
+                <span className="briefs2-tag">{t.tag}</span>
+                <h3 className="briefs2-h3">{t.title}</h3>
+                <p className="briefs2-desc">{t.desc}</p>
+                <a className="briefs2-btn" href={hrefAt(idx)} data-magnetic="0.2">
+                  {c.ctaLabel}
+                </a>
+              </div>
+            )}
+            {/* yellow: клік по сфері — наступний бриф (для миші; з клавіатури є таби) */}
+            <div className="briefs2-visual" aria-hidden="true" onClick={yellow ? () => go(idx + 1) : undefined}>
               <span className="briefs2-yellow" />
               {near ? <Sphere3D idx={t.sphere ?? idx} /> : null}
             </div>
           </div>
 
-          <div className="briefs2-dots" aria-hidden="true">
-            {TABS.map((_, i) => (
-              <span key={i} className={i === idx ? 'is-active' : ''} onClick={() => go(i)} />
-            ))}
-          </div>
+          {yellow ? null : (
+            <div className="briefs2-dots" aria-hidden="true">
+              {TABS.map((_, i) => (
+                <span key={i} className={i === idx ? 'is-active' : ''} onClick={() => go(i)} />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

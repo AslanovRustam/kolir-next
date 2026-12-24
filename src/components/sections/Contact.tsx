@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { track } from '../../lib/gtag'
 import HoneypotFields, { isHoneypotFilled } from '../HoneypotFields'
 
@@ -34,7 +34,14 @@ export type ContactContent = {
   statusBad: string
 }
 
-export default function Contact({ content: c }: { content: ContactContent }) {
+export default function Contact({
+  content: c,
+  art,
+}: {
+  content: ContactContent
+  /** своя графіка праворуч (на /services — вишивка); завиток лишається для вужчих екранів */
+  art?: ReactNode
+}) {
   const formRef = useRef<HTMLFormElement>(null)
   const [status, setStatus] = useState<{ text: string; cls: string }>({ text: '', cls: '' })
 
@@ -97,10 +104,11 @@ export default function Contact({ content: c }: { content: ContactContent }) {
   return (
     <section className="contactk" id="contact" aria-label="Contact">
       <div className="contactk-shell">
-        <div className="contactk-card">
+        <div className={art ? 'contactk-card contactk-card--art' : 'contactk-card'}>
           <div className="contactk-deco" aria-hidden="true">
             <img className="contactk-pattern contactk-pattern--tr" src="/img/brand_line/r3.webp" alt="" />
             <img className="contactk-pattern contactk-pattern--bl" src="/img/brand_line/r3.webp" alt="" />
+            {art}
           </div>
 
           <div className="contactk-head" data-reveal="up">

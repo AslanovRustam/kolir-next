@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { getPayload } from 'payload'
 import config from '../../payload.config'
 import { getLocale } from '../../lib/locale'
@@ -28,7 +29,7 @@ const FALLBACK: ContactContent = {
   statusBad: 'Перевірте правильність email.',
 }
 
-export default async function ContactServer() {
+export default async function ContactServer({ art }: { art?: ReactNode } = {}) {
   const locale = await getLocale()
   const payload = await getPayload({ config })
   const d = (await payload.findGlobal({ slug: 'home-contact', locale })) as Partial<ContactContent>
@@ -40,5 +41,5 @@ export default async function ContactServer() {
     if (typeof v === 'string' && v.trim()) content[k] = v
   })
 
-  return <Contact content={content} />
+  return <Contact content={content} art={art} />
 }

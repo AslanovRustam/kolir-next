@@ -59,7 +59,7 @@ export default async function BriefsServer({
   extraTabs = [],
 }: {
   variant?: 'yellow'
-  head?: Pick<BriefsContent, 'titleLine1' | 'titleLine2' | 'lead'>
+  head?: Pick<BriefsContent, 'titleLine1' | 'titleLine2' | 'lead' | 'altLabel'> & { ctaLabel?: string }
   extraTabs?: BriefTab[]
 } = {}) {
   const locale = await getLocale()

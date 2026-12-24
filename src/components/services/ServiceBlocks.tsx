@@ -87,16 +87,19 @@ export function Hero({
   lead,
   buttons,
   locale,
+  visual,
 }: {
   crumbs: React.ReactNode
   h1: string
   lead: string
   buttons: Link[]
   locale: Locale
+  /** Власна графіка замість закорючки (вишивка на /services). */
+  visual?: React.ReactNode
 }) {
   return (
-    <section className="about-band about-hero sp-hero">
-      <span className="about-hero-swirl" aria-hidden="true" />
+    <section className={visual ? 'about-band about-hero sp-hero sp-hero--stitch' : 'about-band about-hero sp-hero'}>
+      {visual ?? <span className="about-hero-swirl" aria-hidden="true" />}
       <div className="about-inner">
         <div className="sp-hero-copy">
           {crumbs}
